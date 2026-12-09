@@ -82,6 +82,7 @@ steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
 <div style="display: flex; align-items: baseline; gap: 26px; flex-wrap: wrap">
 <a href="#top" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 26px; text-decoration: none">Equilibrium</a>
 <a class="eqnav" href="#space" style="font-size: 14px; color: #5C5C58; text-decoration: none">Your space</a>
+<a class="eqnav" href="#reading" style="font-size: 14px; color: #5C5C58; text-decoration: none">Chat reading</a>
 <a class="eqnav" href="#share" style="font-size: 14px; color: #5C5C58; text-decoration: none">Sharing</a>
 <a class="eqnav" href="#who" style="font-size: 14px; color: #5C5C58; text-decoration: none">Who it is for</a>
 <a class="eqnav" href="#kit" style="font-size: 14px; color: #5C5C58; text-decoration: none">Get the beta</a>
@@ -96,7 +97,7 @@ steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
 <div style="flex: 1 1 520px">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">BETA · INVITE ONLY · DECEMBER 2026</div>
 <h1 style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(56px, 7.4vw, 108px); line-height: .95; letter-spacing: -.03em; margin: 20px 0 0">A private space to say it <em style="font-style: italic; color: #0B7D4E">better.</em></h1>
-<p style="font-size: 20px; line-height: 1.45; margin: 32px 0 0; max-width: 40ch; color: #3a3a37">Equilibrium gives each of you a private AI guide inside your own Claude account. Think it through, find the words, and share only what you choose.</p>
+<p style="font-size: 20px; line-height: 1.45; margin: 32px 0 0; max-width: 40ch; color: #3a3a37">Equilibrium gives each of you a private AI guide inside your own Claude account. Bring your WhatsApp chat for a private reading of how you two talk. Think it through, find the words, and share only what you choose.</p>
 <div style="display: flex; gap: 14px; align-items: center; margin-top: 36px; flex-wrap: wrap">
 <a href="#kit" style="background: #141414; color: #F4F4F1; font-weight: 600; font-size: 15px; padding: 13px 20px; border-radius: 4px; text-decoration: none">Download the beta</a>
 <a href="#space" style="font-size: 15px; text-decoration: underline; text-underline-offset: 4px">See how it works</a>
@@ -139,9 +140,9 @@ steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
 </div>
 
 <div class="eqstep" data-s="2">
-<div class="eqk">02 · FIND THE WORDS</div>
-<h2 class="eqh">Work out what you actually mean.</h2>
-<p class="eqp">Your guide helps you turn the first thing you wanted to say into something the other person can hear. If you like, it reads your WhatsApp chat and points out patterns in how you two talk.</p>
+<div class="eqk">02 · START WITH CONTEXT</div>
+<h2 class="eqh">Start with context, from your WhatsApp.</h2>
+<p class="eqp">Give your guide your WhatsApp chat and it starts from your real history, not a blank page. Then it helps you turn the first thing you wanted to say into something the other person can hear.</p>
 </div>
 
 <div class="eqstep" id="share" data-s="3">
@@ -232,6 +233,42 @@ steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
 </section>
 
 <div style="max-width: 1360px; margin: 0 auto; padding: 0 40px">
+<div id="reading" style="border-top: 1px solid #141414; padding: 96px 0 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div class="rv" style="flex: 1 1 400px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">BRING YOUR CHAT</div>
+<h2 style="font-weight: 400; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0">Upload your WhatsApp chat. Get a private reading of years of history.</h2>
+<p style="color: #5C5C58; margin: 20px 0 0; max-width: 46ch; font-size: 18px">Export your chat with the other person and give it to your guide. It reads the whole history and writes you a reading of how the two of you talk: who reaches out, when things got warmer or harder, what keeps coming up, and how arguments tend to end.</p>
+<div style="margin-top: 28px; border-top: 1px solid #E1E1DA">
+<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #E1E1DA"><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58; width: 22px; padding-top: 4px">1</span><span>In WhatsApp, open the chat, tap the name, <b style="font-weight: 600">Export chat, Without media</b>.</span></div>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #E1E1DA"><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58; width: 22px; padding-top: 4px">2</span><span>Attach the file in your Equilibrium chat in Claude.</span></div>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #E1E1DA"><span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58; width: 22px; padding-top: 4px">3</span><span>Read it together with your guide, and start from there.</span></div>
+</div>
+<p style="font-size: 15px; color: #5C5C58; margin: 18px 0 0; max-width: 50ch">The reading stays with you. None of it is ever passed to the other person or the mediator. Every number in it is counted from the chat by code, and every quote is checked against the chat word for word.</p>
+</div>
+<div class="rv" style="flex: 1 1 440px; background: #ffffff; border: 1px solid #E1E1DA; padding: 32px 32px 28px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid #141414; padding-bottom: 12px">
+<div style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 30px; line-height: 1">Your chat reading</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C5C58">FOR A COUPLE</div>
+</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C5C58; margin: 18px 0 8px">MESSAGES PER YEAR · ILLUSTRATION</div>
+<svg viewBox="0 0 400 90" aria-hidden="true" style="width: 100%; height: auto; display: block">
+<g fill="#CFDCCF"><rect x="0" y="50" width="44" height="40"/><rect x="58" y="22" width="44" height="68"/><rect x="116" y="8" width="44" height="82"/><rect x="174" y="30" width="44" height="60"/><rect x="232" y="44" width="44" height="46"/><rect x="290" y="62" width="44" height="28"/></g>
+<rect x="348" y="56" width="44" height="34" fill="#0B7D4E"/>
+<line x1="0" y1="90" x2="400" y2="90" stroke="#141414" stroke-width="1"/>
+</svg>
+<div style="margin-top: 18px">
+<div style="display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 22px; font-family: Newsreader, Georgia, serif; font-size: 18px; color: #5C5C58">1</span><span>Where things stand now</span></div>
+<div style="display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 22px; font-family: Newsreader, Georgia, serif; font-size: 18px; color: #5C5C58">2</span><span>Who reaches out first, year by year</span></div>
+<div style="display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 22px; font-family: Newsreader, Georgia, serif; font-size: 18px; color: #5C5C58">3</span><span>Warmth and tension over time</span></div>
+<div style="display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 22px; font-family: Newsreader, Georgia, serif; font-size: 18px; color: #5C5C58">4</span><span>The things you keep coming back to</span></div>
+<div style="display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 22px; font-family: Newsreader, Georgia, serif; font-size: 18px; color: #5C5C58">5</span><span>How arguments tend to end</span></div>
+<div style="display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 22px; font-family: Newsreader, Georgia, serif; font-size: 18px; color: #5C5C58">6</span><span>Your side of the pattern</span></div>
+<div style="display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid #E1E1DA; border-bottom: 1px solid #E1E1DA"><span style="flex: none; width: 22px; font-family: Newsreader, Georgia, serif; font-size: 18px; color: #5C5C58">7</span><span>What the chat cannot tell you</span></div>
+</div>
+<div style="font-size: 13px; color: #5C5C58; margin-top: 14px">Sections change with the relationship: business partners and family get their own.</div>
+</div>
+</div>
+
 <div id="who" style="border-top: 1px solid #141414; padding: 96px 0 80px">
 <div class="rv">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">05 · WHO IT IS FOR</div>
@@ -255,8 +292,8 @@ steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
 </div>
 </div>
 <div class="rv" style="margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; background: #CFDCCF; padding: 32px">
-<div><div style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 48px; line-height: 1">Then get your private link</div><p style="color: #2b3a2e; margin: 10px 0 0; max-width: 52ch">The beta is small and set up by hand. You need a paid Claude account. We send your private link when your space is ready.</p></div>
-<a href="#" style="background: #141414; color: #F4F4F1; font-weight: 600; font-size: 15px; padding: 13px 20px; border-radius: 4px; text-decoration: none">[REQUEST FORM LINK]</a>
+<div><div style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 48px; line-height: 1">Then get your private link</div><p style="color: #2b3a2e; margin: 10px 0 0; max-width: 52ch">Early access is for people I know. Message me on WhatsApp and I will set up your space and send your private link. You need a paid Claude account.</p></div>
+<div style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 30px; line-height: 1.1; max-width: 16ch">WhatsApp Joseph.</div>
 </div>
 </div>
 
