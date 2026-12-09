@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equilibrium · a private space to say it better</title>
+<meta name="description" content="A private space to say it better. Each of you gets a private AI guide inside your own Claude account. Beta.">
+<meta property="og:title" content="Equilibrium">
+<meta property="og:description" content="A private space to say it better. Each of you gets a private AI guide inside your own Claude account. Beta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mallucinations.fun/equilibrium/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F1}
+html{scroll-behavior:smooth}
+a{color:#141414}a:hover{color:#0B7D4E}
+@supports (animation-timeline: view()){
+.rv{animation:eqrise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.eqbar{animation:eqgrow linear both;animation-timeline:scroll(root)}
+}
+@keyframes eqrise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes eqgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.rv,.eqbar{animation:none}}
+</style>
+<style>@media (max-width:640px){.eqnav{display:none}body [style*="padding: 0 40px"],body [style*="padding: 16px 40px"]{padding-left:20px!important;padding-right:20px!important}}</style>
+<style>
+.eqstory{display:flex;gap:56px;max-width:1360px;margin:0 auto;padding:0 40px;border-top:1px solid #141414}
+.eqsteps{flex:1 1 0;min-width:0;max-width:520px}
+.eqstep{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transition:opacity .5s}
+.eqstep.on{opacity:1}
+.eqk{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C5C58}
+.eqh{font-weight:400;font-size:clamp(30px,3.2vw,46px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 0}
+.eqbig{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(34px,3.8vw,56px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 0}
+.eqbig em{color:#0B7D4E}
+.eqp{color:#5C5C58;margin:20px 0 0;max-width:44ch;font-size:18px}
+.eqstick{flex:1.2 1 0;min-width:0;position:sticky;top:66px;height:calc(100vh - 66px);display:flex;align-items:center}
+.eqfig{background:#CFDCCF;padding:36px;width:100%;position:relative}
+.eqfig svg{width:100%;height:auto;display:block;max-height:calc(100vh - 200px)}
+.eqfig .mk{font:500 11px 'IBM Plex Mono',monospace;fill:#2b3a2e;letter-spacing:.02em}
+.eqfig .sr{font:300 26px Newsreader,Georgia,serif;fill:#141414}
+.eqfig .sn{font:14px 'Hanken Grotesk',sans-serif;fill:#141414}
+.eqfig g{transition:opacity .7s ease}
+.graw,.gfind,.gcross,.gmed,.gset{opacity:0}
+.eqfig .gl,.eqfig .gr{transition:opacity .7s ease}
+.eqfig[data-s="0"] .graw{opacity:1}
+.eqfig[data-s="1"] .gr,.eqfig[data-s="2"] .gr{opacity:.18}
+.eqfig[data-s="2"] .gfind{opacity:1}
+.eqfig[data-s="3"] .gcross{opacity:1}
+.eqfig[data-s="4"] .gmed{opacity:1}
+.eqfig[data-s="5"] .gbase{opacity:.12}
+.eqfig[data-s="5"] .gset{opacity:1}
+.gline{stroke-dasharray:480;stroke-dashoffset:480;transition:stroke-dashoffset 1.4s cubic-bezier(.65,0,.25,1) .2s}
+.eqfig[data-s="3"] .gline{stroke-dashoffset:0}
+.eqdots{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+.eqdots i{width:6px;height:6px;border-radius:50%;background:#141414;opacity:.2;transition:opacity .3s}
+.eqfig[data-s="0"] .eqdots i:nth-child(1),.eqfig[data-s="1"] .eqdots i:nth-child(2),.eqfig[data-s="2"] .eqdots i:nth-child(3),.eqfig[data-s="3"] .eqdots i:nth-child(4),.eqfig[data-s="4"] .eqdots i:nth-child(5),.eqfig[data-s="5"] .eqdots i:nth-child(6){opacity:1}
+@media (max-width:860px){
+.eqstory{flex-direction:column-reverse;gap:0;padding:0 20px}
+.eqstick{position:sticky;top:58px;height:auto;z-index:2;background:#F4F4F1;padding:12px 0}
+.eqfig{padding:10px 12px}
+.eqfig svg{max-height:32vh;width:auto;max-width:100%;margin:0 auto}
+.eqsteps{max-width:none}
+.eqstep{min-height:80vh;justify-content:flex-end;padding-bottom:10vh}
+}
+@media (prefers-reduced-motion:reduce){.eqfig g,.gline,.eqstep{transition:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var fig=document.getElementById('eqfig'),steps=[].slice.call(document.querySelectorAll('.eqstep'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){steps.forEach(function(s){s.classList.remove('on')});e.target.classList.add('on');fig.setAttribute('data-s',e.target.getAttribute('data-s'));}})},{rootMargin:matchMedia('(max-width:860px)').matches?'-70% 0px -20% 0px':'-45% 0px -45% 0px'});
+steps.forEach(function(s){io.observe(s)});steps[0].classList.add('on');
+});
+</script>
+</head>
+<body>
+<div style="background: #F4F4F1; color: #141414; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+
+<div style="position: sticky; top: 0; z-index: 5; background: #F4F4F1; border-bottom: 1px solid #E1E1DA">
+<div class="eqbar" style="position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #0B7D4E; transform-origin: 0 50%; transform: scaleX(0)"></div>
+<div style="max-width: 1360px; margin: 0 auto; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; align-items: baseline; gap: 26px; flex-wrap: wrap">
+<a href="#top" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 26px; text-decoration: none">Equilibrium</a>
+<a class="eqnav" href="#space" style="font-size: 14px; color: #5C5C58; text-decoration: none">Your space</a>
+<a class="eqnav" href="#share" style="font-size: 14px; color: #5C5C58; text-decoration: none">Sharing</a>
+<a class="eqnav" href="#who" style="font-size: 14px; color: #5C5C58; text-decoration: none">Who it is for</a>
+<a class="eqnav" href="#kit" style="font-size: 14px; color: #5C5C58; text-decoration: none">Get the beta</a>
+</div>
+<a href="#kit" style="background: #141414; color: #F4F4F1; font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: 4px; text-decoration: none">Request access</a>
+</div>
+</div>
+
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 40px">
+
+<div id="top" style="min-height: calc(100vh - 66px); display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 48px 0">
+<div style="flex: 1 1 520px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">BETA · INVITE ONLY · DECEMBER 2026</div>
+<h1 style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(56px, 7.4vw, 108px); line-height: .95; letter-spacing: -.03em; margin: 20px 0 0">A private space to say it <em style="font-style: italic; color: #0B7D4E">better.</em></h1>
+<p style="font-size: 20px; line-height: 1.45; margin: 32px 0 0; max-width: 40ch; color: #3a3a37">Equilibrium gives each of you a private AI guide inside your own Claude account. Think it through, find the words, and share only what you choose.</p>
+<div style="display: flex; gap: 14px; align-items: center; margin-top: 36px; flex-wrap: wrap">
+<a href="#kit" style="background: #141414; color: #F4F4F1; font-weight: 600; font-size: 15px; padding: 13px 20px; border-radius: 4px; text-decoration: none">Request access</a>
+<a href="#space" style="font-size: 15px; text-decoration: underline; text-underline-offset: 4px">See how it works</a>
+</div>
+</div>
+<div style="flex: 1 1 480px; background: #CFDCCF; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<svg viewBox="0 0 560 420" role="img" aria-label="Two private conversations side by side, with one chosen line crossing between them" style="width: 100%; height: auto; display: block">
+<text x="0" y="14" style="font: 500 11px 'IBM Plex Mono', monospace; fill: #2b3a2e">YOUR SPACE</text>
+<text x="560" y="14" text-anchor="end" style="font: 500 11px 'IBM Plex Mono', monospace; fill: #2b3a2e">THEIR SPACE</text>
+<line x1="280" y1="0" x2="280" y2="420" stroke="#141414" stroke-width="1"/>
+<g stroke="#141414" stroke-width="7" stroke-linecap="round">
+<line x1="10" y1="48" x2="190" y2="48"/><line x1="60" y1="76" x2="240" y2="76"/><line x1="10" y1="104" x2="150" y2="104"/><line x1="10" y1="132" x2="210" y2="132"/><line x1="90" y1="160" x2="240" y2="160"/><line x1="10" y1="188" x2="170" y2="188"/>
+<line x1="10" y1="286" x2="200" y2="286"/><line x1="70" y1="314" x2="240" y2="314"/><line x1="10" y1="342" x2="130" y2="342"/><line x1="10" y1="370" x2="220" y2="370"/>
+<line x1="320" y1="48" x2="470" y2="48"/><line x1="370" y1="76" x2="550" y2="76"/><line x1="320" y1="104" x2="520" y2="104"/><line x1="400" y1="132" x2="550" y2="132"/><line x1="320" y1="160" x2="440" y2="160"/>
+<line x1="320" y1="286" x2="500" y2="286"/><line x1="380" y1="314" x2="550" y2="314"/><line x1="320" y1="342" x2="460" y2="342"/><line x1="320" y1="370" x2="540" y2="370"/><line x1="400" y1="398" x2="550" y2="398"/>
+</g>
+<line x1="60" y1="237" x2="500" y2="237" stroke="#0B7D4E" stroke-width="7" stroke-linecap="round"/>
+<circle cx="280" cy="237" r="9" fill="#F4F4F1" stroke="#141414" stroke-width="1.5"/>
+<text x="60" y="222" style="font: 500 11px 'IBM Plex Mono', monospace; fill: #0B5A39">WHAT YOU CHOSE TO SAY</text>
+</svg>
+<div style="font-size: 13px; color: #2b3a2e">Each line is a thought. Most stay in your own space. Only what you choose crosses.</div>
+</div>
+<div style="flex: 1 1 100%; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">SCROLL TO READ ↓</div>
+</div>
+
+</div>
+<section id="story" class="eqstory">
+<div class="eqsteps">
+
+<div class="eqstep" data-s="0">
+<div class="eqk">THE PROBLEM</div>
+<p class="eqbig">Most of what goes wrong between two people goes wrong in <em>how</em> it gets said.</p>
+<p class="eqp">Something sent in the heat of it lands harder than you meant, and the next hour goes on that instead of what you wanted to say.</p>
+</div>
+
+<div class="eqstep" id="space" data-s="1">
+<div class="eqk">01 · YOUR OWN SPACE</div>
+<h2 class="eqh">Think out loud with a guide that is only yours.</h2>
+<p class="eqp">It lives in your own Claude account. It listens first, asks before it assumes, and does not take sides. The other person never sees any of it.</p>
+</div>
+
+<div class="eqstep" data-s="2">
+<div class="eqk">02 · FIND THE WORDS</div>
+<h2 class="eqh">Work out what you actually mean.</h2>
+<p class="eqp">Your guide helps you turn the first thing you wanted to say into something the other person can hear. If you like, it reads your WhatsApp chat and points out patterns in how you two talk.</p>
+</div>
+
+<div class="eqstep" id="share" data-s="3">
+<div class="eqk">03 · SHARE ON YOUR TERMS</div>
+<h2 class="eqh">Nothing crosses unless you approve the exact words.</h2>
+<p class="eqp">Your guide reads the message back to you and you confirm it. Until they open it, you can still take it back.</p>
+</div>
+
+<div class="eqstep" data-s="4">
+<div class="eqk">04 · WHEN YOU ARE BOTH STUCK</div>
+<h2 class="eqh">A third voice that suggests, and never decides.</h2>
+<p class="eqp">If you both choose, a mediator hears where each of you stands and may suggest something one of you could say. It comes to you first, like any draft. It never repeats what the other person told it in private.</p>
+</div>
+
+<div class="eqstep" data-s="5">
+<div class="eqk">05 · WHEN IT COMES DOWN TO A NUMBER</div>
+<h2 class="eqh">Find out if there is middle ground, without showing your hand.</h2>
+<p class="eqp">Splitting costs, a loan, a share of the business. Each of you privately seals what you hope for and what you could live with. You learn only whether the two overlap.</p>
+</div>
+
+</div>
+
+<div class="eqstick">
+<div class="eqfig" id="eqfig" data-s="0">
+<svg viewBox="0 0 560 560" role="img" aria-label="A figure that changes as you read: two private spaces, a message being reworded, approved and sent, a mediator between them, and two sealed ranges that overlap">
+<g class="gbase">
+<text x="0" y="14" class="mk">YOUR SPACE</text>
+<text x="560" y="14" text-anchor="end" class="mk">THEIR SPACE</text>
+<line x1="280" y1="0" x2="280" y2="560" stroke="#141414" stroke-width="1"/>
+<g class="gl" stroke="#141414" stroke-width="7" stroke-linecap="round">
+<line x1="10" y1="48" x2="190" y2="48"/><line x1="60" y1="76" x2="240" y2="76"/><line x1="10" y1="104" x2="150" y2="104"/><line x1="10" y1="132" x2="210" y2="132"/><line x1="90" y1="160" x2="240" y2="160"/>
+</g>
+<g class="gr" stroke="#141414" stroke-width="7" stroke-linecap="round">
+<line x1="320" y1="48" x2="470" y2="48"/><line x1="370" y1="76" x2="550" y2="76"/><line x1="320" y1="104" x2="520" y2="104"/><line x1="400" y1="132" x2="550" y2="132"/><line x1="320" y1="160" x2="440" y2="160"/>
+</g>
+</g>
+
+<g class="graw">
+<line x1="40" y1="250" x2="520" y2="250" stroke="#C4331C" stroke-width="7" stroke-linecap="round"/>
+<text x="40" y="232" class="mk" style="fill:#9a2614">SENT IN THE HEAT OF IT</text>
+<text x="40" y="290" class="sr" style="fill:#9a2614">"You never listen to me."</text>
+</g>
+
+<g class="gfind">
+<text x="10" y="250" class="sr" style="fill:#8a8a85;text-decoration:line-through;font-size:21px">"You never listen to me."</text>
+<text x="10" y="300" class="sr">"When I told you about</text>
+<text x="10" y="330" class="sr">work last night, it felt</text>
+<text x="10" y="360" class="sr">like it didn't land. Can</text>
+<text x="10" y="390" class="sr">we try again over dinner?"</text>
+<text x="10" y="430" class="mk">ILLUSTRATION · WRITTEN WITH YOUR GUIDE</text>
+</g>
+
+<g class="gcross">
+<line class="gline" x1="40" y1="250" x2="520" y2="250" stroke="#0B7D4E" stroke-width="7" stroke-linecap="round"/>
+<g class="gdots" fill="#141414"><circle cx="70" cy="250" r="6"/><circle cx="160" cy="250" r="6"/><circle cx="250" cy="250" r="6"/></g>
+<circle cx="280" cy="250" r="10" fill="#CFDCCF" stroke="#141414" stroke-width="1.5"/>
+<text x="70" y="290" text-anchor="middle" class="mk">DRAFT</text>
+<text x="160" y="290" text-anchor="middle" class="mk">READ BACK</text>
+<text x="250" y="232" text-anchor="middle" class="mk">CONFIRMED</text>
+<text x="420" y="290" text-anchor="middle" class="mk">EXACTLY AS APPROVED</text>
+</g>
+
+<g class="gmed">
+<line x1="200" y1="160" x2="262" y2="300" stroke="#141414" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="360" y1="160" x2="298" y2="300" stroke="#141414" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="280" cy="320" r="30" fill="#141414"/>
+<text x="280" y="372" text-anchor="middle" class="mk">MEDIATOR</text>
+<path d="M 254 336 C 200 400, 120 400, 60 420" fill="none" stroke="#0B7D4E" stroke-width="4" stroke-linecap="round"/>
+<text x="60" y="450" class="mk" style="fill:#0B5A39">A SUGGESTION, TO YOU FIRST</text>
+</g>
+
+<g class="gset">
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#CFDCCF"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0B7D4E" stroke-width="2"/></pattern></defs>
+<rect x="250" y="190" width="90" height="160" fill="url(#hatch)"/>
+<text x="0" y="232" class="sn">Paying</text><text x="0" y="312" class="sn">Receiving</text>
+<rect x="160" y="220" width="180" height="16" fill="#141414"/>
+<rect x="250" y="300" width="250" height="16" fill="#5C5C58"/>
+<text x="160" y="258" text-anchor="middle" class="mk">HOPES 8,000</text><text x="340" y="258" text-anchor="middle" class="mk">MOST 12,000</text>
+<text x="250" y="338" text-anchor="middle" class="mk">LEAST 10,000</text><text x="500" y="338" text-anchor="middle" class="mk">HOPES 15,000</text>
+<line x1="0" y1="380" x2="560" y2="380" stroke="#141414" stroke-width="1"/>
+<text x="0" y="420" class="sr" style="fill:#0B5A39">"A solution looks possible."</text>
+<text x="0" y="450" class="mk">ILLUSTRATION · NEITHER SEES THE OTHER'S FIGURES</text>
+</g>
+</svg>
+<div class="eqdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+</section>
+
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 40px">
+<div id="who" style="border-top: 1px solid #141414; padding: 96px 0 80px">
+<div class="rv">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">05 · WHO IT IS FOR</div>
+<h2 style="font-weight: 400; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 40px">Two people who matter to each other.</h2>
+</div>
+<div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+<div style="border-top: 1px solid #141414; padding-top: 16px"><div style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 44px; line-height: 1">Couples</div><p style="color: #5C5C58; margin: 10px 0 0">The same conversation, round and round. Chores, time, family, money.</p></div>
+<div style="border-top: 1px solid #141414; padding-top: 16px"><div style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 44px; line-height: 1">Family</div><p style="color: #5C5C58; margin: 10px 0 0">A parent, a sibling, an in-law. Years of history in every sentence.</p></div>
+<div style="border-top: 1px solid #141414; padding-top: 16px"><div style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 44px; line-height: 1">Partners at work</div><p style="color: #5C5C58; margin: 10px 0 0">Co-founders and business partners who need to talk about the hard parts.</p></div>
+</div>
+</div>
+
+<div id="kit" style="border-top: 1px solid #141414; padding: 96px 0 80px">
+<div class="rv">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">06 · GET THE BETA</div>
+<h2 style="font-weight: 400; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 28px">Three files and ten minutes in claude.ai.</h2>
+<div style="border-top: 1px solid #E1E1DA">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #E1E1DA; align-items: baseline"><div style="flex: 1 1 220px; font-weight: 600">Guide instructions</div><div style="flex: 3 1 340px; color: #5C5C58">Paste into a Claude Project. This becomes your guide.</div><div style="flex: 0 0 auto; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">.md</div><a href="kit/equilibrium-guide.md" download style="flex: 0 0 110px; text-align: right; text-decoration: underline; text-underline-offset: 4px">Download</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #E1E1DA; align-items: baseline"><div style="flex: 1 1 220px; font-weight: 600">Chat-reading skill</div><div style="flex: 3 1 340px; color: #5C5C58">Lets your guide read a WhatsApp export, if you want it to.</div><div style="flex: 0 0 auto; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">.zip</div><a href="kit/equilibrium-chat-reading.zip" download style="flex: 0 0 110px; text-align: right; text-decoration: underline; text-underline-offset: 4px">Download</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #E1E1DA; align-items: baseline"><div style="flex: 1 1 220px; font-weight: 600">Inviting them</div><div style="flex: 3 1 340px; color: #5C5C58">How to ask the other person, and when not to.</div><div style="flex: 0 0 auto; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">page</div><a href="kit/inviting-them.md" style="flex: 0 0 110px; text-align: right; text-decoration: underline; text-underline-offset: 4px">Read</a></div>
+</div>
+</div>
+<div class="rv" style="margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; background: #CFDCCF; padding: 32px">
+<div><div style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: 48px; line-height: 1">Request access</div><p style="color: #2b3a2e; margin: 10px 0 0; max-width: 52ch">The beta is small and set up by hand. You need a paid Claude account. We send your private link when your space is ready.</p></div>
+<a href="#" style="background: #141414; color: #F4F4F1; font-weight: 600; font-size: 15px; padding: 13px 20px; border-radius: 4px; text-decoration: none">[REQUEST FORM LINK]</a>
+</div>
+</div>
+
+<div style="border-top: 1px solid #141414; padding: 72px 0 48px; display: flex; flex-wrap: wrap; gap: 48px">
+<div class="rv" style="flex: 1 1 380px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">07 · WHEN THIS IS NOT THE RIGHT SPACE</div>
+<h2 style="font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; margin: 12px 0 18px">Please don't use it if</h2>
+<div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 10px; height: 10px; background: #C4331C; margin-top: 8px"></span><span>either of you is afraid of the other, or there has been violence, threats or phone checking</span></div>
+<div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 10px; height: 10px; background: #C4331C; margin-top: 8px"></span><span>one of you controls the other's money, documents or movements</span></div>
+<div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 10px; height: 10px; background: #C4331C; margin-top: 8px"></span><span>you are in a legal case against each other</span></div>
+<div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #E1E1DA; border-bottom: 1px solid #E1E1DA"><span style="flex: none; width: 10px; height: 10px; background: #C4331C; margin-top: 8px"></span><span>either of you needs a doctor or counsellor first</span></div>
+</div>
+<div class="rv" style="flex: 1 1 380px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5C5C58">&#160;</div>
+<h2 style="font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; margin: 12px 0 18px">What to know</h2>
+<div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 10px; height: 10px; border: 1.5px solid #141414; margin-top: 7px"></span><span>Your guide is an AI, not a counsellor.</span></div>
+<div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 10px; height: 10px; border: 1.5px solid #141414; margin-top: 7px"></span><span>The mediator runs on our server, so its operator can technically read what you tell it.</span></div>
+<div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #E1E1DA"><span style="flex: none; width: 10px; height: 10px; border: 1.5px solid #141414; margin-top: 7px"></span><span>Your chat lives in your Claude account. Anyone who opens your phone could read it.</span></div>
+<div style="display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #E1E1DA; border-bottom: 1px solid #E1E1DA"><span style="flex: none; width: 10px; height: 10px; border: 1.5px solid #141414; margin-top: 7px"></span><span>You can stop at any time. The other person is told only that it ended.</span></div>
+</div>
+</div>
+
+<div style="border-top: 1px solid #E1E1DA; padding: 20px 0 40px; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 13px; color: #5C5C58">
+<span>Equilibrium beta · a mallucinations project</span>
+<span>Runs inside Claude · no app to install</span>
+<a href="https://mallucinations.fun/" style="color: #5C5C58">mallucinations.fun</a>
+</div>
+
+</div>
+</div>
+<script data-goatcounter="https://josephseb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
