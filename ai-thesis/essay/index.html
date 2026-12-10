@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Information Asymmetry to Intelligence Asymmetry</title>
+<meta name="description" content="The web made the facts available. AI is about to make them usable, and the question I keep coming back to is whose agent we will let do the using.">
+<meta name="author" content="Joseph Sebastian">
+<meta property="og:title" content="From Information Asymmetry to Intelligence Asymmetry">
+<meta property="og:description" content="The web made the facts available. AI is about to make them usable, and the question I keep coming back to is whose agent we will let do the using.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mallucinations.fun/ai-thesis/essay/">
+<meta property="og:image" content="https://mallucinations.fun/ai-thesis/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mallucinations.fun/ai-thesis/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f0e8;--bg-dark:#ebe3d4;--card:#fbf8f2;
+  --ink:#2a2520;--ink-soft:#5a524a;--ink-faint:#8a8178;
+  --rule:#d6ccbc;--accent:#a8432a;--accent-soft:#f0ddd3;--green:#3a6a3a;--green-soft:#dfe8dc;
+  --measure:660px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 20px}
+header{padding:72px 0 36px;border-bottom:1px solid var(--rule);margin-bottom:44px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(34px,6vw,50px);line-height:1.08;letter-spacing:-.5px}
+.dek{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:21px;line-height:1.45;color:var(--ink-soft);margin-top:20px}
+.byline{margin-top:26px;font-size:14px;color:var(--ink-faint)}
+.byline b{color:var(--ink);font-weight:600}
+h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:28px;line-height:1.2;margin:60px 0 18px;letter-spacing:-.2px}
+h2 .num{display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:1.4px;color:var(--accent);margin-bottom:8px}
+h2 .num::before{content:"Part "}
+p{margin:0 0 20px}
+strong{font-weight:600}
+ul{margin:0 0 24px 0;padding-left:0;list-style:none}
+li{position:relative;padding-left:22px;margin-bottom:12px}
+li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.fig{margin:34px 0 34px}
+figcaption{font-size:13.5px;line-height:1.5;color:var(--ink-faint);margin-top:12px}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.rung{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.rung .pct{font-family:"Playfair Display",serif;font-size:26px;font-weight:700;min-width:78px;color:var(--accent)}
+.rung b{display:block;font-size:15px}
+.rung span:not(.pct){display:block;font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
+.r1{margin-right:0} .r2{margin-right:7%} .r3{margin-right:14%}
+.r2 .pct{opacity:.8} .r3 .pct{opacity:.6}
+.cands{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cand{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.cand .who{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.cand .pay{display:block;font-size:13.5px;color:var(--ink-faint);margin-top:4px}
+.cand.hl{background:var(--green-soft);border-color:#b9cbb4}
+.cand.hl .pay{color:var(--green)}
+.scope{display:flex;align-items:flex-end;gap:8px}
+.step{flex:1;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.step b{display:block;font-size:15px}
+.step span{display:block;font-size:13.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px}
+.s1{min-height:84px} .s2{min-height:112px} .s3{min-height:140px}
+footer{margin:70px 0 80px;padding-top:24px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-faint);line-height:1.6}
+footer a{color:var(--ink-soft)}
+@media (max-width:560px){
+  body{font-size:17px}
+  header{padding-top:48px}
+  h2{font-size:24px;margin-top:48px}
+  .cands{grid-template-columns:1fr}
+  .scope{flex-direction:column;align-items:stretch}
+  .s1,.s2,.s3{min-height:0}
+  .r2,.r3{margin-right:0}
+  .rung .pct{font-size:22px;min-width:62px}
+}
+</style>
+</head>
+<body>
+<article class="wrap">
+<header>
+  <div class="kicker">Essay · December 2026</div>
+  <h1>From Information Asymmetry to Intelligence Asymmetry</h1>
+  <p class="dek">The web made the facts available. AI is about to make them usable, and the question I keep coming back to is whose agent we will let do the using.</p>
+  <div class="byline"><b>Joseph Sebastian</b> · Second version. The first was published in February 2026.</div>
+</header>
+<h2>The question I can’t settle</h2>
+<p>Earlier this year I wrote a version of this essay arguing that AI’s real economic value lies in closing what I called intelligence asymmetry, the gap between having information and knowing what to do with it. I still think that is right. But the longer I have spent on it, the more I think the essay stopped one step short of the question that actually decides who makes money.</p>
+<p>Here is the thesis as I would state it now, in one line. AI commoditises products by making them verifiable, and it concentrates value in whoever earns the right to decide on the customer’s behalf.</p>
+<p>The first half of that sentence is mostly what the original essay was about. The second half is where I am still unsure. If a customer is going to hand a buying decision to an agent, whose agent is it going to be? The manufacturer’s? An intermediary’s, which could be a platform or could just be a human broker who now runs on AI? Or a new agent that works only for the customer, which in most categories doesn’t really exist yet? And if it is that last one, is it one agent for everything, or a specialist for each part of your life?</p>
+<p>This piece is my attempt to lay out the argument up to that question, and then be honest about what I think and don’t know about the answer.</p>
+<h2><span class="num">1</span>Value moves downstream, but to where</h2>
+<p>Carlota Perez’s work on technological revolutions describes a sequence that has repeated for two and a half centuries. Capital floods into building the infrastructure first. Then, usually after a crash and a reckoning with overbuilt capacity, the value moves to the people who use the infrastructure. The railways did more for the businesses built on top of them, the national retailers and the oil refiners who could suddenly reach a continent, than for most of the railway companies. The internet did more for Google and Amazon than for the companies that laid the fibre.</p>
+<p>AI looks like it is still in the building phase. Most of the money so far has gone to chips, data centres and the model companies, and very little of the economy has been rebuilt on top of it yet.</p>
+<p>Perez is useful for direction. It tells you value will move downstream. What it doesn’t tell you is which downstream. A company that uses electricity to light its office and a company that uses electricity to redesign its factory floor are both “applications” of electricity, and they captured very different amounts of value. So the question I care about is narrower. Among all the places AI will be used, where does it change who earns the margin, and why, rather than just making the existing players a bit faster?</p>
+<h2><span class="num">2</span>The web closed one gap and left another</h2>
+<p>Economics has a well-worked theory of what happens when one side of a transaction knows more than the other. Akerlof, Spence and Stiglitz won a Nobel for it. Used cars, insurance, credit: wherever one party knows something the other doesn’t, you get intermediaries, you get margins, and sometimes the market just breaks down.</p>
+<p>The web did a lot of damage to that kind of asymmetry. Travel agents who made money from knowing which flights had seats lost that edge once the fares were on one screen. The touts outside Indian cinema halls, whose whole business was knowing which shows were sold out, disappeared. Stockbrokers whose value was access to prices saw their commissions collapse. Even how couples meet changed, once the people you could meet were no longer limited to the ones your friends knew. I think of a few signs that a market runs on information asymmetry: a value chain with a lot of intermediaries in it, a large pool of commissions or brokerage, and a fragmented market with many small players. The web went after exactly those.</p>
+<p>But there is a puzzle in this. In a lot of markets the information is now freely available and the gap in outcomes between sophisticated and unsophisticated buyers is still wide. In some it has got wider.</p>
+<p>A salaried professional in India can download the brochure for a unit-linked insurance plan, read every line of it and find the commission disclosures the regulator requires. What they cannot do is work out the effective return on it, compare that against buying a term plan and putting the rest into a SIP, and see what the different premium allocation charges do to what they end up with in twenty years.</p>
+<p>A cardamom farmer in Idukki can see the auction prices on the Spices Board website. What they can’t do is put that price together with the monsoon forecast, the size of the Guatemalan crop, the futures curve on the commodity exchange and how much stock is sitting in warehouses.</p>
+<p>A small auto parts manufacturer in Rajkot can read every clause of a working capital loan. What the owner can’t do is work out what the loan actually costs once the processing fee and the prepayment penalty are in, or tell whether the spread over the bank’s benchmark rate is normal or steep.</p>
+<p>In each case the data is sitting right there. What is missing is the ability to make sense of it. That is the distinction I care about, between information asymmetry, which is about knowing the facts, and intelligence asymmetry, which is about knowing what to do with them. The web did a lot about the first, and AI is the first technology I’ve seen that goes after the second.</p>
+<p>I find it useful to think about this as an extension of Herbert Simon’s bounded rationality. Everyone makes decisions with limited time and limited ability to process what is in front of them. In practice though, the limit sits in very different places for different people. A commodity trading desk at Cargill and a smallholder in Idukki are both boundedly rational, but the distance between where their limits land is enormous, and that distance is where the margin gets made. I have started calling this differential rationality. The web gave the farmer a phone with prices on it. It did not give them anything like the trading desk’s ability to use those prices.</p>
+<p>Two clarifications, because I got these wrong in my own head for a while.</p>
+<p>First, intelligence asymmetry is a refinement of information asymmetry and nothing more. My recurring lens on Indian markets is trust, and I have argued before that trust rests on two separate things: information asymmetry, and contract enforcement. AI can do a lot about the first. It does very little about the second. If a painter charges you a premium because you can’t easily take him to court when the job goes wrong, that is an enforcement problem, and reading the quotation more carefully doesn’t fix it. I’ll come back to this, because it is one of the real limits on the whole argument.</p>
+<p>Second, the cleanest way I have found to say where intelligence asymmetry lives comes from an old classification in economics. Phillip Nelson in 1970 split goods into search goods, whose quality you can check before you buy, and experience goods, which you only understand after using them. Michael Darby and Edi Karni added a third category in 1973, credence goods, whose quality you can’t judge properly even after you have bought them. Car repairs, medical treatment, insurance, loans. (Strictly, these are characteristics, and most goods mix all three, but some goods are dominated by one.)</p>
+<p>The web largely solved search goods: once prices and specifications were on a screen, you could compare them. Experience goods mostly stay with people and with reputation, because no agent can tell you how a sofa feels to sit on. Credence goods are the interesting middle. Where the thing that decides quality is written down, an exclusion clause, a sub-limit, a prepayment penalty, an AI can read what a human buyer could not. That is where I think the mechanism bites first: credence goods whose credence is written down. In insurance and lending the document is the product itself.</p>
+<h2><span class="num">3</span>The biggest gains go to whoever was furthest behind</h2>
+<p>If AI makes analysis cheap, who benefits most? I think the answer is the people who had the least of it.</p>
+<p>The reason is that the returns to better analysis are concave for most everyday decisions. A decision made with almost no analysis is often bad. A decision made with a reasonable amount is usually fine. A decision made with expert analysis is a bit better than fine. So the first step, from nothing to something, is worth far more than the last step, from very good to slightly better. To make up some illustrative numbers: if AI takes the farmer from making a bad pricing call most of the time to making a decent one most of the time, that changes their year. If it makes Cargill’s desk a couple of points more accurate, Cargill barely notices.</p>
+<p>There is decent evidence for this pattern at the level of workers. Erik Brynjolfsson, Danielle Li and Lindsey Raymond studied customer service agents who were given an AI assistant, and found the gains were concentrated among the newest and least skilled workers, while the best performers barely improved.</p>
+<p>I would extend it from analysis to digital sophistication more generally. The sectors that stand to gain most are the ones that missed the SaaS wave. Logistics, construction, small manufacturing, a lot of small business. These sectors never adopted software in a big way because software asked them to change how they worked: fill in forms, enter data, log in to a dashboard. AI is different because it can work on what they already do. It can read the WhatsApp messages, the emails, the call recordings and the voice notes. Nobody has to be trained and nobody has to do data entry. So the sectors that were furthest behind on the last wave are, I think, the ones with the most to gain on this one.</p>
+<p>The honest counterweight is that the sophisticated side usually adopts first. Walmart has used AI negotiation bots with its smaller suppliers, through a company called Pactum, well before those suppliers had anything comparable. A bank relationship manager armed with an AI propensity score gets better at selling the customer something that isn’t good for them. An insurer using AI to score leads finds the most persuadable customers faster. So in the short run AI can widen the gap.</p>
+<p>I still think the gap closes over time, for two reasons. The cost of capable analysis keeps falling, and there is a lot of money in serving the less sophisticated side, because the margin they are currently paying is large. But I hold this with less certainty than I did in the first version. Which way it goes depends on who builds the tools that reach the customer, and on whose behalf those tools act. And that is where the argument turns.</p>
+<h2><span class="num">4</span>Delegation, and how far we’ll let it go</h2>
+<p>Everything up to here is about verification. AI makes it cheap for a buyer to check a product, read the contract, compare the options. That alone is a big change. But the thing that actually moves money in a market is the decision, and the more interesting question is how much of the decision people will hand over.</p>
+<p>I think about this as three tiers.</p>
+<p><strong>Unsupervised.</strong> The agent does the whole thing and you don’t check. Paying utility bills, restocking daily groceries, renewing a standard policy you already understand. If I had to put a number on it, the agent does something like a hundred per cent of the work.</p>
+<p><strong>Assisted.</strong> The agent does the work and you verify before it goes through. A domestic trip is the obvious one: it finds the flights, the hotel and the timings, and you look it over and say yes. Maybe eighty per cent of the work.</p>
+<p><strong>Supervised.</strong> The agent helps you find options and you decide. Buying a car, a house, furniture. Maybe twenty per cent.</p>
+<figure class="fig">
+<div class="ladder">
+  <div class="rung r1"><span class="pct">~100%</span><div><b>Unsupervised</b><span>The agent does it, you don’t check. Bills, daily restocking, a renewal you understand.</span></div></div>
+  <div class="rung r2"><span class="pct">~80%</span><div><b>Assisted</b><span>The agent does it, you look it over. A domestic trip.</span></div></div>
+  <div class="rung r3"><span class="pct">~20%</span><div><b>Supervised</b><span>The agent finds options, you decide. A car, a house, a sofa.</span></div></div>
+</div>
+<figcaption>What pushes a purchase up the ladder: the agent can perceive the whole product, it’s familiar, it’s cheap to undo, and it’s a decision you don’t mind handing over. The percentages are illustrative.</figcaption>
+</figure>
+<p>The numbers are only there to make the tiers feel different from each other, I haven’t measured anything. What I find more useful is asking what pushes a purchase up or down the ladder. Four things seem to matter.</p>
+<p>The first is whether an agent can perceive the product at all, which is the credence goods point again. An agent buying a term plan can read the whole product, exclusions on page fourteen included, arguably better than I can. An agent buying a sofa is working with a handicap, because so much of what matters about a sofa is not in any listing.</p>
+<p>The second is whether the purchase is familiar or new. I will let an agent book a trip to Mumbai that I have done twenty times. I will want to look closely at a first trip to Japan.</p>
+<p>The third is whether the decision is cheap and reversible or expensive and consequential.</p>
+<p>The fourth is whether it is a decision I even want to make. People put off buying life insurance and planning their retirement, and an agent that is better at the analysis doesn’t make anyone want to face those things. Historically, it is a human who sits across from you and makes you do it.</p>
+<p>A rule of thumb that I find persuasive, and that a friend first put to me: whatever the web platforms could not solve probably stays in the supervised tier. Cars and houses never really moved online end to end, despite twenty years of trying, and I don’t expect an agent alone to change that.</p>
+<p>The other thing I’ve noticed is that people move up this ladder in steps. Most people I talk to who use AI for money questions use it to check a decision, not to make one. They ask it whether the policy they have been sold is any good, or whether the loan they have been offered is reasonable. Delegation seems to be earned the way trust between people is: one result that turns out to be right, then another, and eventually you stop checking. A product that only verifies sits in a different, smaller business than one that the customer lets decide.</p>
+<p>This, to me, is also how two things I believe fit together. The Last Commission argued that motor and travel insurance will be among the first things bought agentically, because they are cheap, standardised and the document is the whole product. Those are classic unsupervised purchases, and they will probably go first. But the unsupervised tier is also where there is the least trust to earn. The bigger prize is the agent a customer lets into the assisted tier for consequential financial decisions, because once you let something decide on your behalf there, you aren’t comparing it against other agents every time.</p>
+<h2><span class="num">5</span>Whose agent?</h2>
+<p>So say people do start delegating. Whose agent do they delegate to?</p>
+<p>Take a flight, since flights were the first thing the internet taught people to buy. Do I trust British Airways’ agent? Expedia’s agent? A travel broker who now runs his whole business on AI and can handle five times the clients he used to? Or a new agent that works only for me?</p>
+<p>I think there are four candidates, and they line up quite neatly by who pays them.</p>
+<p><strong>The manufacturer’s agent.</strong> The airline’s bot, or an insurer’s. It knows its own product better than anyone, and it will only ever sell you its own product.</p>
+<p><strong>A platform intermediary’s agent.</strong> Expedia, or Policybazaar in insurance. Software at scale. But it is usually still paid by the manufacturer, through commissions or placement fees, and that is what decides how it ranks things.</p>
+<p><strong>A human intermediary amplified by AI.</strong> The travel broker, the financial adviser, the finfluencer with an audience. AI does the analysis, and the person keeps the part that is relational: the reassurance, the phone call, talking a panicking client out of selling everything in a crash. I don’t think this candidate gets enough attention. The catch is that if they are still paid on commission, the alignment problem comes along with them.</p>
+<p><strong>A new customer-aligned agent.</strong> Paid by the customer, or at least built so that its only job is the customer’s interest. In most categories it doesn’t fully exist yet.</p>
+<figure class="fig">
+<div class="cands">
+  <div class="cand"><span class="who">Manufacturer’s agent</span><span class="pay">Paid by the seller</span></div>
+  <div class="cand"><span class="who">Platform intermediary’s agent</span><span class="pay">Usually paid by the seller</span></div>
+  <div class="cand"><span class="who">Human intermediary with AI</span><span class="pay">Often paid on commission</span></div>
+  <div class="cand hl"><span class="who">Customer-aligned agent</span><span class="pay">Paid by the customer</span></div>
+</div>
+<figcaption>Four candidates for the agent you delegate to, sorted by who pays them.</figcaption>
+</figure>
+<p>The line I keep coming back to from The Last Commission is that an agent is aligned with whoever pays for it. An agent paid by the manufacturer is the insurance uncle with a better interface and a worse audit trail. I think the revenue model settles this more than the quality of the model does. An intermediary earning commissions will have a hard time being trusted to decide for you, however good its model gets.</p>
+<p>The airline industry has already run this experiment once. When the aggregators had put the fares side by side, airlines in India moved to zero commission, sixteen international and three domestic carriers in late 2008, and told agents to charge the customer a fee instead. The agents fought it hard, boycotts, protests, a DGCA ruling in their favour in 2010, and they lost anyway. The intermediary who had been paid by the manufacturer either started being paid by the customer or stopped existing. I think the same sequence is about to run in financial services, where there are more intermediaries than travel ever had and where two identical products can carry very different prices depending on the channel. The direct and regular plans of the same mutual fund scheme, same portfolio and same fund manager, can differ by over a percentage point a year in cost.</p>
+<p>This is also why I think the old six-step story in my first essay, where AI “enters on the unsophisticated side” and margins compress, skipped the important part. It matters enormously which agent enters. If the agent that reaches the farmer or the first-time insurance buyer is paid by the other side, the margin doesn’t compress, it just moves to whoever runs the agent. If you remember how Google went from sending you to the best answer to selling the top of the page, you know how that can go. Concavity tells you who gains most from cheaper analysis, and says nothing at all about who keeps the money.</p>
+<h2><span class="num">6</span>Horizontal or vertical?</h2>
+<p>Suppose the customer-aligned agent wins. The next question is how wide it is. I can see three possible answers.</p>
+<p>It could be an agent for one product: something that looks after your mutual funds and nothing else. It could be an agent for one domain: your whole financial life, insurance, loans, investments and taxes together. Or it could be one agent for everything, every buying decision you make across money, shopping and travel, which in practice means ChatGPT, Claude, Gemini or Meta’s assistant.</p>
+<figure class="fig">
+<div class="scope">
+  <div class="step s1"><b>One product</b><span>Your mutual funds</span></div>
+  <div class="step s2"><b>One domain</b><span>Your whole financial life</span></div>
+  <div class="step s3"><b>Everything</b><span>Every buying decision, via a general assistant</span></div>
+</div>
+<figcaption>If the customer-aligned agent wins, how wide is it?</figcaption>
+</figure>
+<p>My lean, and I want to be clear it is a lean, is that the general assistants become the new search engine, the place where discovery happens, and that for consequential financial decisions people end up using something domain-specific. The general assistant answers the first question and then hands off at the first moment the task needs something it can’t easily provide: consented access to your financial data, the ability to move money, or a party that is accountable if it goes wrong. On that view the useful thing to understand about a specialist is what sits on its side of the handoff. Context about the customer. Distribution the customer already trusts. Regulatory permission. Access to the rails, which in India means Account Aggregator, KYC, payments and claims.</p>
+<p>India might be unusually suited to this. Account Aggregator was built for scoped, revocable, purpose-specific consent to share financial data, which is almost exactly the kind of authority you would want to give an agent. Licensing rules mean someone accountable has to be in the sale of insurance. Those things make the handoff stick.</p>
+<p>I should lay out the evidence against my own lean, because it is not small.</p>
+<p>The analogy with search is weaker than it looks. A search engine sent you somewhere else. An assistant answers and increasingly acts, so it doesn’t need to send you anywhere. And when Google decided it cared about travel, it built Google Flights and the metasearch companies that had lived on its traffic got squeezed.</p>
+<p>The best real example I have of an agent switching someone’s insurance was done by a general assistant. In September an American user posted that he had uploaded his auto policy to Meta’s assistant and asked for the same cover cheaper. It found a policy saving him $3,500 a year, bought it and cancelled the old one, in about five minutes. That’s one anecdote, and it’s in the US, where the rules are different. But it was a horizontal assistant that did the deciding, not a specialist.</p>
+<p>So I hold the vertical view more firmly for India than for the US, and more firmly for consequential decisions like protection and borrowing than for simple ones like a renewal. I would not be surprised to be wrong about the edges of it.</p>
+<h2><span class="num">7</span>What changes when the buyer is an agent</h2>
+<p>If even part of buying moves to agents, a lot of how commerce works has to change, because so much of it was built around human buyers and the shortcuts we take.</p>
+<p>A brand, in this light, is a trust substitute. It lets you skip checking something when checking is too expensive. You pay more for the policy from the insurer whose name you know, even when the wording is near identical and the same reinsurer sits behind both, because reading two policy documents side by side is not something people do. An agent does it in seconds. So the premium a brand can charge on a product that is really a commodity should come down.</p>
+<p>The same goes for a long list of things that only work on people. Prices ending in 99. Default options nobody changes. The renewal nobody reads. The bundle nobody unpicks, like the endowment plan, which is savings and insurance sold together because the combination pays a commission neither part would earn on its own. Idle cash sitting in a savings account out of inertia. An agent reads the fine print and never forgets to switch. Margins built on human psychology get harder to defend.</p>
+<p>Aggregation survives this, I think, in a different form. Agents are not going to scan the whole world for every purchase, so someone will build the equivalent of Amazon or IndiaMART for agents, and get paid for it. What I think changes is what the aggregator is selling. Discovery becomes close to free. What becomes scarce is reputation: verified reviews, track records, how a seller has actually behaved. A platform built around reputation signals rather than listings looks more interesting to me now than it did a year ago.</p>
+<p>Two caveats. Agents may develop biases of their own, from their training data and from whatever preferences their operators build in, and assistants already seem to favour particular brands when they recommend developer tools. And sellers will learn to market to agents, the way Stripe won developers by being the easiest thing to integrate. A rewired economy is not the same as a neutral one.</p>
+<p>This also resolves something that bothered me for a while. I was arguing both that agents will compress brand premiums and that trust becomes the scarce thing as AI makes producing everything cheaper. Both can hold, because the trust doesn’t disappear, it moves up the stack. It used to sit with the manufacturer, in the form of a brand, and with the intermediary, in the form of the insurance uncle. When the product becomes something an agent can verify, the trust premium goes to whoever the customer hands the decision to.</p>
+<p>There is a related shift on the other side of the transaction. AI makes watching cheap, not just checking. A tile distributor I know put cameras and computer vision on his shop floor, linked them to his stock system, and pilferage nearly stopped. A lot of business arrangements rest on trust only because monitoring was too expensive: lending against inventory or receivables without being able to see the stock, motor insurance priced on age and claims history rather than how someone actually drives, payments on construction projects held up because nobody can verify progress. Cheap verification helps a buyer before a deal, cheap monitoring helps the lender, insurer or owner after it, and both attack the same cost, the one that forced these markets to fall back on trust in the first place. This one I’m still working through, but I think it belongs in the same argument.</p>
+<h2><span class="num">8</span>Where this doesn’t work</h2>
+<p>A framework is only worth something if it says where it stops. These are the limits I take seriously.</p>
+<p><strong>The agent can read the contract but not the counterparty.</strong> This is the contract enforcement point from earlier, and it is the biggest hole in “AI commoditises products by making them verifiable”. An agent can read a policy perfectly and still not know how the insurer behaves when you claim. In India, where getting a court to enforce a contract can take years, how a company honours its promises is the thing people most need to know and the hardest to verify. My guess is that brand doesn’t disappear in insurance, it migrates there, to claims behaviour. Where enforcement is weak, verification before you sign is the next best thing to recourse afterwards, which is useful but is not the same thing.</p>
+<p><strong>People who know better still can’t always act.</strong> The farmer who knows he should hold his crop can’t wait if he needs cash to repay a loan this month. The business owner who knows she is overpaying can’t switch lenders if her bank holds cross-collateral. In both cases the analysis is right and the decision doesn’t change.</p>
+<p><strong>Regulation delays, it rarely blocks.</strong> Insurance distribution needs a licence, legal advice needs a bar membership. These slow things down. They tend not to stop them, they change who is allowed to build the thing.</p>
+<p><strong>Some intermediary value isn’t analytical.</strong> A mutual fund distributor who talks a panicking client out of redeeming in a crash is providing something behavioural, and it is worth a lot. An investment banker’s value in M&amp;A is often that he knows who the buyers are and has their numbers. A luxury brand’s margin is social. A notary exists because the law says so. The mechanism doesn’t touch margins that were never built on an analytical gap.</p>
+<p><strong>Some decisions really are expert.</strong> Medicine is the clearest case. A patient can read the same literature as the oncologist, and an AI can help them understand the trade-offs well enough to take part in the decision, which matters. But a lot of the credence in medicine is not written down, it is in the examination and the judgement, and the doctor’s advantage there is earned. I’d expect AI to move patients from passive acceptance to informed participation, and I don’t expect it to replace the relationship.</p>
+<p><strong>A more efficient market is not a flatter one.</strong> When the web removed search costs, it didn’t produce a thousand equally successful travel agents, it produced a handful of large winners. Closing intelligence gaps will do something similar. The farmers who combine better analysis with better land, better logistics and a well-run cooperative will capture most of the gain, and the ones who only have the tool will capture less. I don’t think that is a reason to be gloomy. The old world wasn’t fair either, it was just opaque, and the farmer getting a bad price was paying for that opacity. But the end state will have new peaks in it.</p>
+<h2>What I’d look for</h2>
+<p>When I look at an AI product now, these are the questions I end up asking:</p>
+<ul><li>Is there an intelligence gap here, and is someone’s margin built on it?</li><li>Is the deciding information written down, or does someone have to inspect, taste or examine?</li><li>Which side of the transaction does the product work for, and who pays it?</li><li>Does closing the gap change the structure of the market, or only somebody’s margin? In thin-margin businesses like freight forwarding the saving has to be passed on, so share moves. In fat-margin businesses like law, firms keep the saving and the structure barely changes.</li><li>Does the product earn delegation, or only verification? Where on the ladder from supervised to unsupervised does its customer sit, and can it move them up?</li><li>Would a better model release make it unnecessary?</li></ul>
+<h2>Where I’ve landed, and what I haven’t</h2>
+<p>The web made it possible for almost anyone to get at the facts. AI is making it possible for almost anyone to use them, and the people who gain most are the ones who were furthest behind: the farmer, the small manufacturer, the first-time insurance buyer, the sectors that never took to software. I am fairly confident about that part.</p>
+<p>The part I am less sure about is who ends up holding the gains. If customers hand their decisions to an agent paid by the seller, the old margin survives with a new owner. If they hand them to an agent that works for them, a lot of today’s intermediation in finance goes the way of the travel agent’s commission. And if that agent is a single general assistant rather than a set of specialists, the money lands somewhere else again.</p>
+<p>I don’t know yet which of these wins, or in which categories. My guess is that it differs by tier: general assistants for discovery and simple unsupervised purchases, and customer-aligned specialists, some of them humans with AI behind them, for the consequential decisions people will only gradually let go of. That guess is the thing I’d most like to be argued with about.</p>
+<footer>
+  The first version of this essay is at <a href="https://mallucinations.fun/intelligence/">mallucinations.fun/intelligence</a>. The agentic commerce argument is in <a href="https://josephseb.substack.com/p/the-last-commission">The Last Commission</a>. I write at <a href="https://josephseb.substack.com">First Principle, Second Order</a>.
+</footer>
+</article>
+</body>
+</html>

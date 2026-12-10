@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>From Information Asymmetry to Intelligence Asymmetry</title>
-<meta name="description" content="The web made the facts available. AI is about to make them usable, and the question I keep coming back to is whose agent we will let do the using.">
+<meta name="description" content="The web made the facts available. AI is about to make them usable, and the question that decides who makes money is whose agent we let do the using.">
 <meta name="author" content="Joseph Sebastian">
 <meta property="og:title" content="From Information Asymmetry to Intelligence Asymmetry">
-<meta property="og:description" content="The web made the facts available. AI is about to make them usable, and the question I keep coming back to is whose agent we will let do the using.">
+<meta property="og:description" content="The web made the facts available. AI is about to make them usable, and the question that decides who makes money is whose agent we let do the using.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mallucinations.fun/ai-thesis/">
 <meta property="og:image" content="https://mallucinations.fun/ai-thesis/og-image.png">
@@ -15,189 +15,987 @@
 <meta name="twitter:image" content="https://mallucinations.fun/ai-thesis/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f0e8;--bg-dark:#ebe3d4;--card:#fbf8f2;
-  --ink:#2a2520;--ink-soft:#5a524a;--ink-faint:#8a8178;
-  --rule:#d6ccbc;--accent:#a8432a;--accent-soft:#f0ddd3;--green:#3a6a3a;--green-soft:#dfe8dc;
-  --measure:660px;
+  --paper:#F5F3EF; --card:#FCFCFC; --ink:#1C1B1B; --ink-2:#686664; --ink-3:#959595;
+  --line:#E4E2E1; --line-2:#EFEDEA;
+  --green:#486635; --green-deep:#0C330D; --rust:#A43D12;
+  --peach:#F9E3D3; --butter:#F3EBC8; --lilac:#E7DFEA; --sage:#E3E8DC;
+  --sans:"DM Sans",system-ui,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --r:14px;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.wrap{max-width:var(--measure);margin:0 auto;padding:0 20px}
-header{padding:72px 0 36px;border-bottom:1px solid var(--rule);margin-bottom:44px}
-.kicker{font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(34px,6vw,50px);line-height:1.08;letter-spacing:-.5px}
-.dek{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:21px;line-height:1.45;color:var(--ink-soft);margin-top:20px}
-.byline{margin-top:26px;font-size:14px;color:var(--ink-faint)}
-.byline b{color:var(--ink);font-weight:600}
-h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:28px;line-height:1.2;margin:60px 0 18px;letter-spacing:-.2px}
-h2 .num{display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:1.4px;color:var(--accent);margin-bottom:8px}
-h2 .num::before{content:"Part "}
-p{margin:0 0 20px}
-strong{font-weight:600}
-ul{margin:0 0 24px 0;padding-left:0;list-style:none}
-li{position:relative;padding-left:22px;margin-bottom:12px}
-li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.fig{margin:34px 0 34px}
-figcaption{font-size:13.5px;line-height:1.5;color:var(--ink-faint);margin-top:12px}
-.ladder{display:flex;flex-direction:column;gap:8px}
-.rung{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
-.rung .pct{font-family:"Playfair Display",serif;font-size:26px;font-weight:700;min-width:78px;color:var(--accent)}
-.rung b{display:block;font-size:15px}
-.rung span:not(.pct){display:block;font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
-.r1{margin-right:0} .r2{margin-right:7%} .r3{margin-right:14%}
-.r2 .pct{opacity:.8} .r3 .pct{opacity:.6}
-.cands{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.cand{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
-.cand .who{display:block;font-weight:600;font-size:15px;line-height:1.35}
-.cand .pay{display:block;font-size:13.5px;color:var(--ink-faint);margin-top:4px}
-.cand.hl{background:var(--green-soft);border-color:#b9cbb4}
-.cand.hl .pay{color:var(--green)}
-.scope{display:flex;align-items:flex-end;gap:8px}
-.step{flex:1;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
-.step b{display:block;font-size:15px}
-.step span{display:block;font-size:13.5px;line-height:1.4;color:var(--ink-soft);margin-top:3px}
-.s1{min-height:84px} .s2{min-height:112px} .s3{min-height:140px}
-footer{margin:70px 0 80px;padding-top:24px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-faint);line-height:1.6}
-footer a{color:var(--ink-soft)}
-@media (max-width:560px){
-  body{font-size:17px}
-  header{padding-top:48px}
-  h2{font-size:24px;margin-top:48px}
-  .cands{grid-template-columns:1fr}
-  .scope{flex-direction:column;align-items:stretch}
-  .s1,.s2,.s3{min-height:0}
-  .r2,.r3{margin-right:0}
-  .rung .pct{font-size:22px;min-width:62px}
+
+/* the page keeps its light look in every viewer theme, by design */
+:root[data-theme="dark"]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.top .brand{font-weight:600;font-size:15px}
+.top .brand span{color:var(--ink-2);font-weight:400}
+.top nav{display:flex;gap:6px}
+.top nav a{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink-2);text-decoration:none;border:1px solid transparent}
+.top nav a.on{background:var(--ink);color:var(--paper)}
+.top nav a:hover{border-color:var(--line)}
+.progress{height:2px;background:var(--line-2)}
+.progress i{display:block;height:100%;width:0;background:var(--ink)}
+
+.hero{padding:88px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.hero .k{font-size:15px;color:var(--ink-2);margin:0 0 16px}
+.hero h1{font-size:clamp(40px,5.2vw,74px);line-height:1.04;letter-spacing:-.02em;font-weight:500;margin:0 0 26px;max-width:14ch}
+.hero .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--ink-2);max-width:50ch;margin:0}
+.hero .panel{background:var(--peach);border-radius:var(--r);padding:28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.hero .panel p{margin:0;font-size:17px;line-height:1.45}
+.hero .panel .k{margin-bottom:8px}
+.hero .panel .rows{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:28px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.hero .panel .rows b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.hero .panel .rows span{font-size:13px;color:var(--ink-2)}
+
+.article{max-width:680px;margin:0 auto;padding:64px 32px}
+.article h2{font-size:clamp(26px,2.8vw,36px);line-height:1.15;letter-spacing:-.015em;font-weight:500;margin:0 0 20px}
+.article p{font-family:var(--serif);font-size:20px;line-height:1.6;margin:0 0 22px}
+.article p.first{font-family:var(--sans);font-size:24px;font-weight:500;line-height:1.35}
+.article .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin:30px 0}
+.article .box p{font-size:18px;margin:0}
+.article li{font-family:var(--serif);font-size:19px;line-height:1.5;padding:14px 0 14px 46px;position:relative;border-top:1px solid var(--line)}
+.article li:last-child{border-bottom:1px solid var(--line)}
+.article ol li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.article ul li::before{content:"";position:absolute;left:10px;top:24px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+.stmt{padding:56px 0 0}
+.stmt .head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.stmt .head .n{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:0 0 auto}
+.stmt .head h3{font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:500;margin:0;max-width:30ch}
+.stmt .head .pace{margin-left:auto;font-size:13px;color:var(--ink-3);white-space:nowrap}
+.talk{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.viz{position:sticky;top:calc(76px + env(safe-area-inset-top,0px));height:calc(100vh - 100px - env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:center}
+.viz .panel{width:min(100%,calc((100vh - 120px) * 7 / 6));aspect-ratio:7/6;border-radius:var(--r);padding:28px;position:relative;overflow:hidden;background:var(--peach)}
+.viz .scene{position:absolute;inset:28px;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.viz .scene.on{opacity:1;pointer-events:auto}
+.viz .scene svg{width:100%;height:100%;display:block;font-family:var(--sans)}
+.viz [data-show]{opacity:0;transition:opacity .55s ease,transform .55s ease;transform:translateY(6px)}
+.viz [data-show].on{opacity:1;transform:none}
+.viz [data-hide].off{opacity:0}
+.viz .imgslot{position:absolute;inset:0;border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--ink-2);font-size:15px;background:color-mix(in srgb,var(--card) 50%,transparent)}
+.viz .imgslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media (prefers-reduced-motion:reduce){.viz [data-show],.viz .scene{transition:none;transform:none}}
+.beats{padding:4vh 0 8vh}
+.beat{min-height:70vh;display:flex;align-items:center}
+.beat .in{opacity:.26;transition:opacity .4s ease;max-width:30ch}
+.beat.on .in{opacity:1}
+.beat h4{font-size:clamp(28px,3.2vw,42px);line-height:1.12;letter-spacing:-.02em;font-weight:500;margin:0 0 14px}
+.beat p{font-size:18px;color:var(--ink-2);margin:0;line-height:1.45}
+.beat p b{color:var(--ink);font-weight:500}
+.beat .aside{font-size:14px;color:var(--ink-3);margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.beat .in{transition:none}}
+
+/* svg tokens */
+.t{fill:var(--ink);font-size:16px}
+.t.m{fill:var(--ink-2);font-size:14px}
+.t.s{fill:var(--ink-2);font-size:12.5px}
+.t.k{font-weight:600}
+.t.g{fill:var(--green);font-weight:600}
+.t.r{fill:var(--rust);font-weight:600}
+.t.w{fill:#fff}
+.t.big{font-size:52px;font-weight:500;letter-spacing:-.03em}
+.t.num{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.ax{stroke:var(--ink);stroke-width:1.3;fill:none;opacity:.55}
+.gl{stroke:var(--ink);stroke-width:1;fill:none;opacity:.14}
+.ln{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ln.g{stroke:var(--green)}.ln.r{stroke:var(--rust)}
+.ln.thin{stroke-width:1.4;opacity:.4}
+.dot{fill:var(--ink)}.dot.g{fill:var(--green)}.dot.r{fill:var(--rust)}
+.dot.o{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.pill{fill:var(--card)}.pill.g{fill:var(--green)}.pill.soft{fill:color-mix(in srgb,var(--ink) 7%,transparent)}.pill.r{fill:var(--rust)}
+.bar{fill:var(--ink)}.bar.g{fill:var(--green)}.bar.soft{fill:color-mix(in srgb,var(--ink) 25%,transparent)}.bar.r{fill:var(--rust)}
+.arr{stroke:var(--ink);stroke-width:2;fill:none;marker-end:url(#ah)}
+.arr.g{stroke:var(--green);marker-end:url(#ahg)}
+.cell{fill:var(--card);stroke:var(--line);stroke-width:1}
+.cell.empty{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 5}
+.cell.hi{fill:var(--green)}
+
+
+/* argument + discussion */
+.arg,.disc{border-top:1px solid var(--line)}
+.arg{margin-top:16px}
+.arg>summary,.disc>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:16px;font-weight:500}
+.arg>summary::-webkit-details-marker,.disc>summary::-webkit-details-marker{display:none}
+.pl{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:400;transition:transform .2s}
+.arg>summary .pl{border-color:var(--ink)}
+details[open]>summary .pl{transform:rotate(45deg)}
+.arg .body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;padding:8px 0 48px}
+.arg .body p{font-family:var(--serif);font-size:19px;line-height:1.62;margin:0 0 20px;max-width:66ch}
+.arg .body p:last-child{margin:0}
+.arg .side{font-size:15px;line-height:1.5}
+.arg .side>div{border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+.arg .side .sw{background:var(--sage)}
+.arg .side .ex{background:var(--card);border:1px solid var(--line)}
+.arg .side .nm{background:var(--butter)}
+.arg .side b{display:block;font-weight:600;margin-bottom:6px;font-size:13px;color:var(--ink-2)}
+.arg .side ul{margin:0;padding-left:18px}
+.arg .side li{margin:0 0 6px}
+
+.close{padding:64px 0 96px}
+.close .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.close .card{border-radius:var(--r);padding:32px}
+.close .card.a{background:var(--sage)}
+.close .card.b{background:var(--lilac)}
+.close h2{font-size:clamp(26px,3vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:500;margin:0 0 12px}
+.close p{margin:0;color:var(--ink-2);font-size:17px;line-height:1.5;max-width:44ch}
+.foot{padding:28px 0 72px;font-size:13px;color:var(--ink-3);line-height:1.6;border-top:1px solid var(--line)}
+.foot b{color:var(--ink-2);font-weight:500}
+.hud{position:fixed;right:18px;bottom:18px;z-index:9;background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 14px;font-size:12px;font-variant-numeric:tabular-nums;opacity:.0;transition:opacity .3s;pointer-events:none}
+.hud.show{opacity:.85}
+.stepper{position:fixed;right:18px;bottom:60px;z-index:9;display:flex;gap:6px}
+.stepper button{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.stepper button:hover{border-color:var(--ink)}
+
+@media (max-width:920px){
+  .wrap{padding:0 18px}
+  .top .wrap{height:54px}
+  .top nav{display:none}
+  .hero{padding:44px 0 36px}
+  .hero .wrap{grid-template-columns:1fr;gap:24px}
+  .hero .panel{min-height:0}
+  .article{padding:44px 18px}
+  .stmt .head .pace{display:none}
+  .talk{grid-template-columns:1fr;gap:0}
+  .viz{position:sticky;top:calc(54px + env(safe-area-inset-top,0px));height:auto;z-index:3;background:var(--paper);padding:8px 0 10px;order:-1}
+  .viz .panel{width:100%;aspect-ratio:7/5;padding:16px;max-height:44vh}
+  .viz .scene{inset:16px}
+  .t{font-size:22px}.t.m{font-size:19px}.t.s{font-size:17px}.t.big{font-size:66px}.t.num{font-size:28px}
+  .beats{padding:12px 0 24px}
+  .beat{min-height:0;padding:22px 0}
+  .beat .in{opacity:1}
+  .beat h4{font-size:30px}
+  .arg .body{grid-template-columns:1fr;gap:20px}
+  .close .wrap{grid-template-columns:1fr}
+  .hud{display:none}
 }
+
+
+
+/* slide 1: Cisco bars rescale when the application winners appear */
+.viz .cb1,.viz .cb2{transition:y .9s ease,height .9s ease}
+.viz .cl1,.viz .cl2{transition:transform .9s ease}
+.scene.at4 .cb1{y:425px;height:55px}
+.scene.at4 .cl1{transform:translateY(326px)}
+.scene.at4 .cb2{y:437px;height:43px}
+.scene.at4 .cl2{transform:translateY(252px)}
+.scene.at4 .cap3{opacity:0}
+.viz .cap3{transition:opacity .4s}
+
+/* part dividers */
+.divider{min-height:calc(100vh - 60px);display:flex;align-items:center;border-top:1px solid var(--line)}
+.divider .k{font-size:15px;color:var(--ink-2);margin:0 0 14px}
+.divider h2{font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.025em;font-weight:500;margin:0;max-width:14ch}
+.divider p{font-size:clamp(18px,1.6vw,22px);color:var(--ink-2);max-width:52ch;margin:22px 0 0;line-height:1.45}
+.divider.two{background:var(--butter)}
+.divider.three{background:var(--lilac)}
+.p2 .viz .panel{background:var(--butter)}
+.p3 .viz .panel{background:var(--lilac)}
+.divider.four{background:var(--sage)}
+.hero .panel ul.secs{margin:10px 0 14px;padding-left:22px;font-size:inherit;line-height:1.45}
+.hero .panel ul.secs li{margin:0 0 6px}
+.head .sub{flex:0 0 100%;margin:2px 0 0 42px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.head .tag{flex:0 0 100%;margin:0}
+.head .tag span{display:inline-block;font-size:12px;color:var(--ink-2);border:1px dashed var(--ink-3);border-radius:999px;padding:3px 10px}
+.lite .head h3{color:var(--ink-2)}
+.lite .viz .panel{background:var(--sage)}
+.stmt.p4{background:color-mix(in srgb,var(--sage) 55%,var(--paper))}
+.stmt.p4 .talk .beats .head{background:var(--sage)!important;border-radius:12px;padding:14px 16px 12px!important}
+.stmt.p4 .talk .beats .head h3{color:var(--green)}
+.lite .beat h4{font-weight:400;color:var(--ink-2)}
+.p4 .viz .panel{background:var(--sage)}
+.stmt .head .flag{margin-left:auto;font-size:12px;color:var(--rust);white-space:nowrap;border:1px solid var(--rust);border-radius:999px;padding:3px 10px}
+
+/* H1: the cost-of-watching bar shrinks when AI does the watching */
+.viz .wb{transition:y .9s ease,height .9s ease}
+.scene.at3 .wb{y:458px;height:12px}
+
+/* statement title pinned in the left column so it never slides under the top bar */
+.talk .beats .head{position:sticky;top:calc(76px + env(safe-area-inset-top,0px));z-index:4;background:var(--paper);margin:0;padding:12px 0 16px;gap:12px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.talk .beats .head .n{width:30px;height:30px;font-size:13px;margin-top:1px}
+.talk .beats .head h3{font-size:clamp(17px,1.45vw,21px);line-height:1.28;letter-spacing:-.01em;font-weight:500;max-width:32ch;flex:1 1 0;min-width:0}
+.talk .beats .head .pace,.talk .beats .head .flag{flex:0 0 100%;margin:0 0 0 42px;text-align:left}
+.stmt .wrap{padding-top:0}
+@media (max-width:920px){
+  .talk .beats .head{position:static;border-bottom:0;padding:16px 0 4px;background:transparent}
+  .talk .beats .head h3{font-size:20px;max-width:none}
+}
+
+
+.top .brand a{color:inherit;text-decoration:none}
+.top .alt{font-size:13px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.top .alt:hover{color:var(--ink)}
+.stmt{padding-bottom:8px}
+.arg{margin-top:8px}
+.head .tag span{color:var(--rust);border-color:var(--rust)}
+@media (max-width:920px){.top .alt{display:none}}
+
 </style>
 </head>
 <body>
-<article class="wrap">
-<header>
-  <div class="kicker">Essay · December 2026</div>
-  <h1>From Information Asymmetry to Intelligence Asymmetry</h1>
-  <p class="dek">The web made the facts available. AI is about to make them usable, and the question I keep coming back to is whose agent we will let do the using.</p>
-  <div class="byline"><b>Joseph Sebastian</b> · Second version. The first was published in February 2026.</div>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a href="/">Joseph Sebastian</a> <span>AI thesis, December 2026</span></div>
+    <nav id="nav" aria-label="Points"></nav>
+    <a class="alt" href="/ai-thesis/essay/">Read as an essay</a>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
 </header>
-<h2>The question I can’t settle</h2>
-<p>Earlier this year I wrote a version of this essay arguing that AI’s real economic value lies in closing what I called intelligence asymmetry, the gap between having information and knowing what to do with it. I still think that is right. But the longer I have spent on it, the more I think the essay stopped one step short of the question that actually decides who makes money.</p>
-<p>Here is the thesis as I would state it now, in one line. AI commoditises products by making them verifiable, and it concentrates value in whoever earns the right to decide on the customer’s behalf.</p>
-<p>The first half of that sentence is mostly what the original essay was about. The second half is where I am still unsure. If a customer is going to hand a buying decision to an agent, whose agent is it going to be? The manufacturer’s? An intermediary’s, which could be a platform or could just be a human broker who now runs on AI? Or a new agent that works only for the customer, which in most categories doesn’t really exist yet? And if it is that last one, is it one agent for everything, or a specialist for each part of your life?</p>
-<p>This piece is my attempt to lay out the argument up to that question, and then be honest about what I think and don’t know about the answer.</p>
-<h2><span class="num">1</span>Value moves downstream, but to where</h2>
-<p>Carlota Perez’s work on technological revolutions describes a sequence that has repeated for two and a half centuries. Capital floods into building the infrastructure first. Then, usually after a crash and a reckoning with overbuilt capacity, the value moves to the people who use the infrastructure. The railways did more for the businesses built on top of them, the national retailers and the oil refiners who could suddenly reach a continent, than for most of the railway companies. The internet did more for Google and Amazon than for the companies that laid the fibre.</p>
-<p>AI looks like it is still in the building phase. Most of the money so far has gone to chips, data centres and the model companies, and very little of the economy has been rebuilt on top of it yet.</p>
-<p>Perez is useful for direction. It tells you value will move downstream. What it doesn’t tell you is which downstream. A company that uses electricity to light its office and a company that uses electricity to redesign its factory floor are both “applications” of electricity, and they captured very different amounts of value. So the question I care about is narrower. Among all the places AI will be used, where does it change who earns the margin, and why, rather than just making the existing players a bit faster?</p>
-<h2><span class="num">2</span>The web closed one gap and left another</h2>
-<p>Economics has a well-worked theory of what happens when one side of a transaction knows more than the other. Akerlof, Spence and Stiglitz won a Nobel for it. Used cars, insurance, credit: wherever one party knows something the other doesn’t, you get intermediaries, you get margins, and sometimes the market just breaks down.</p>
-<p>The web did a lot of damage to that kind of asymmetry. Travel agents who made money from knowing which flights had seats lost that edge once the fares were on one screen. The touts outside Indian cinema halls, whose whole business was knowing which shows were sold out, disappeared. Stockbrokers whose value was access to prices saw their commissions collapse. Even how couples meet changed, once the people you could meet were no longer limited to the ones your friends knew. I think of a few signs that a market runs on information asymmetry: a value chain with a lot of intermediaries in it, a large pool of commissions or brokerage, and a fragmented market with many small players. The web went after exactly those.</p>
-<p>But there is a puzzle in this. In a lot of markets the information is now freely available and the gap in outcomes between sophisticated and unsophisticated buyers is still wide. In some it has got wider.</p>
-<p>A salaried professional in India can download the brochure for a unit-linked insurance plan, read every line of it and find the commission disclosures the regulator requires. What they cannot do is work out the effective return on it, compare that against buying a term plan and putting the rest into a SIP, and see what the different premium allocation charges do to what they end up with in twenty years.</p>
-<p>A cardamom farmer in Idukki can see the auction prices on the Spices Board website. What they can’t do is put that price together with the monsoon forecast, the size of the Guatemalan crop, the futures curve on the commodity exchange and how much stock is sitting in warehouses.</p>
-<p>A small auto parts manufacturer in Rajkot can read every clause of a working capital loan. What the owner can’t do is work out what the loan actually costs once the processing fee and the prepayment penalty are in, or tell whether the spread over the bank’s benchmark rate is normal or steep.</p>
-<p>In each case the data is sitting right there. What is missing is the ability to make sense of it. That is the distinction I care about, between information asymmetry, which is about knowing the facts, and intelligence asymmetry, which is about knowing what to do with them. The web did a lot about the first, and AI is the first technology I’ve seen that goes after the second.</p>
-<p>I find it useful to think about this as an extension of Herbert Simon’s bounded rationality. Everyone makes decisions with limited time and limited ability to process what is in front of them. In practice though, the limit sits in very different places for different people. A commodity trading desk at Cargill and a smallholder in Idukki are both boundedly rational, but the distance between where their limits land is enormous, and that distance is where the margin gets made. I have started calling this differential rationality. The web gave the farmer a phone with prices on it. It did not give them anything like the trading desk’s ability to use those prices.</p>
-<p>Two clarifications, because I got these wrong in my own head for a while.</p>
-<p>First, intelligence asymmetry is a refinement of information asymmetry and nothing more. My recurring lens on Indian markets is trust, and I have argued before that trust rests on two separate things: information asymmetry, and contract enforcement. AI can do a lot about the first. It does very little about the second. If a painter charges you a premium because you can’t easily take him to court when the job goes wrong, that is an enforcement problem, and reading the quotation more carefully doesn’t fix it. I’ll come back to this, because it is one of the real limits on the whole argument.</p>
-<p>Second, the cleanest way I have found to say where intelligence asymmetry lives comes from an old classification in economics. Phillip Nelson in 1970 split goods into search goods, whose quality you can check before you buy, and experience goods, which you only understand after using them. Michael Darby and Edi Karni added a third category in 1973, credence goods, whose quality you can’t judge properly even after you have bought them. Car repairs, medical treatment, insurance, loans. (Strictly, these are characteristics, and most goods mix all three, but some goods are dominated by one.)</p>
-<p>The web largely solved search goods: once prices and specifications were on a screen, you could compare them. Experience goods mostly stay with people and with reputation, because no agent can tell you how a sofa feels to sit on. Credence goods are the interesting middle. Where the thing that decides quality is written down, an exclusion clause, a sub-limit, a prepayment penalty, an AI can read what a human buyer could not. That is where I think the mechanism bites first: credence goods whose credence is written down. In insurance and lending the document is the product itself.</p>
-<h2><span class="num">3</span>The biggest gains go to whoever was furthest behind</h2>
-<p>If AI makes analysis cheap, who benefits most? I think the answer is the people who had the least of it.</p>
-<p>The reason is that the returns to better analysis are concave for most everyday decisions. A decision made with almost no analysis is often bad. A decision made with a reasonable amount is usually fine. A decision made with expert analysis is a bit better than fine. So the first step, from nothing to something, is worth far more than the last step, from very good to slightly better. To make up some illustrative numbers: if AI takes the farmer from making a bad pricing call most of the time to making a decent one most of the time, that changes their year. If it makes Cargill’s desk a couple of points more accurate, Cargill barely notices.</p>
-<p>There is decent evidence for this pattern at the level of workers. Erik Brynjolfsson, Danielle Li and Lindsey Raymond studied customer service agents who were given an AI assistant, and found the gains were concentrated among the newest and least skilled workers, while the best performers barely improved.</p>
-<p>I would extend it from analysis to digital sophistication more generally. The sectors that stand to gain most are the ones that missed the SaaS wave. Logistics, construction, small manufacturing, a lot of small business. These sectors never adopted software in a big way because software asked them to change how they worked: fill in forms, enter data, log in to a dashboard. AI is different because it can work on what they already do. It can read the WhatsApp messages, the emails, the call recordings and the voice notes. Nobody has to be trained and nobody has to do data entry. So the sectors that were furthest behind on the last wave are, I think, the ones with the most to gain on this one.</p>
-<p>The honest counterweight is that the sophisticated side usually adopts first. Walmart has used AI negotiation bots with its smaller suppliers, through a company called Pactum, well before those suppliers had anything comparable. A bank relationship manager armed with an AI propensity score gets better at selling the customer something that isn’t good for them. An insurer using AI to score leads finds the most persuadable customers faster. So in the short run AI can widen the gap.</p>
-<p>I still think the gap closes over time, for two reasons. The cost of capable analysis keeps falling, and there is a lot of money in serving the less sophisticated side, because the margin they are currently paying is large. But I hold this with less certainty than I did in the first version. Which way it goes depends on who builds the tools that reach the customer, and on whose behalf those tools act. And that is where the argument turns.</p>
-<h2><span class="num">4</span>Delegation, and how far we’ll let it go</h2>
-<p>Everything up to here is about verification. AI makes it cheap for a buyer to check a product, read the contract, compare the options. That alone is a big change. But the thing that actually moves money in a market is the decision, and the more interesting question is how much of the decision people will hand over.</p>
-<p>I think about this as three tiers.</p>
-<p><strong>Unsupervised.</strong> The agent does the whole thing and you don’t check. Paying utility bills, restocking daily groceries, renewing a standard policy you already understand. If I had to put a number on it, the agent does something like a hundred per cent of the work.</p>
-<p><strong>Assisted.</strong> The agent does the work and you verify before it goes through. A domestic trip is the obvious one: it finds the flights, the hotel and the timings, and you look it over and say yes. Maybe eighty per cent of the work.</p>
-<p><strong>Supervised.</strong> The agent helps you find options and you decide. Buying a car, a house, furniture. Maybe twenty per cent.</p>
-<figure class="fig">
-<div class="ladder">
-  <div class="rung r1"><span class="pct">~100%</span><div><b>Unsupervised</b><span>The agent does it, you don’t check. Bills, daily restocking, a renewal you understand.</span></div></div>
-  <div class="rung r2"><span class="pct">~80%</span><div><b>Assisted</b><span>The agent does it, you look it over. A domestic trip.</span></div></div>
-  <div class="rung r3"><span class="pct">~20%</span><div><b>Supervised</b><span>The agent finds options, you decide. A car, a house, a sofa.</span></div></div>
-</div>
-<figcaption>What pushes a purchase up the ladder: the agent can perceive the whole product, it’s familiar, it’s cheap to undo, and it’s a decision you don’t mind handing over. The percentages are illustrative.</figcaption>
-</figure>
-<p>The numbers are only there to make the tiers feel different from each other, I haven’t measured anything. What I find more useful is asking what pushes a purchase up or down the ladder. Four things seem to matter.</p>
-<p>The first is whether an agent can perceive the product at all, which is the credence goods point again. An agent buying a term plan can read the whole product, exclusions on page fourteen included, arguably better than I can. An agent buying a sofa is working with a handicap, because so much of what matters about a sofa is not in any listing.</p>
-<p>The second is whether the purchase is familiar or new. I will let an agent book a trip to Mumbai that I have done twenty times. I will want to look closely at a first trip to Japan.</p>
-<p>The third is whether the decision is cheap and reversible or expensive and consequential.</p>
-<p>The fourth is whether it is a decision I even want to make. People put off buying life insurance and planning their retirement, and an agent that is better at the analysis doesn’t make anyone want to face those things. Historically, it is a human who sits across from you and makes you do it.</p>
-<p>A rule of thumb that I find persuasive, and that a friend first put to me: whatever the web platforms could not solve probably stays in the supervised tier. Cars and houses never really moved online end to end, despite twenty years of trying, and I don’t expect an agent alone to change that.</p>
-<p>The other thing I’ve noticed is that people move up this ladder in steps. Most people I talk to who use AI for money questions use it to check a decision, not to make one. They ask it whether the policy they have been sold is any good, or whether the loan they have been offered is reasonable. Delegation seems to be earned the way trust between people is: one result that turns out to be right, then another, and eventually you stop checking. A product that only verifies sits in a different, smaller business than one that the customer lets decide.</p>
-<p>This, to me, is also how two things I believe fit together. The Last Commission argued that motor and travel insurance will be among the first things bought agentically, because they are cheap, standardised and the document is the whole product. Those are classic unsupervised purchases, and they will probably go first. But the unsupervised tier is also where there is the least trust to earn. The bigger prize is the agent a customer lets into the assisted tier for consequential financial decisions, because once you let something decide on your behalf there, you aren’t comparing it against other agents every time.</p>
-<h2><span class="num">5</span>Whose agent?</h2>
-<p>So say people do start delegating. Whose agent do they delegate to?</p>
-<p>Take a flight, since flights were the first thing the internet taught people to buy. Do I trust British Airways’ agent? Expedia’s agent? A travel broker who now runs his whole business on AI and can handle five times the clients he used to? Or a new agent that works only for me?</p>
-<p>I think there are four candidates, and they line up quite neatly by who pays them.</p>
-<p><strong>The manufacturer’s agent.</strong> The airline’s bot, or an insurer’s. It knows its own product better than anyone, and it will only ever sell you its own product.</p>
-<p><strong>A platform intermediary’s agent.</strong> Expedia, or Policybazaar in insurance. Software at scale. But it is usually still paid by the manufacturer, through commissions or placement fees, and that is what decides how it ranks things.</p>
-<p><strong>A human intermediary amplified by AI.</strong> The travel broker, the financial adviser, the finfluencer with an audience. AI does the analysis, and the person keeps the part that is relational: the reassurance, the phone call, talking a panicking client out of selling everything in a crash. I don’t think this candidate gets enough attention. The catch is that if they are still paid on commission, the alignment problem comes along with them.</p>
-<p><strong>A new customer-aligned agent.</strong> Paid by the customer, or at least built so that its only job is the customer’s interest. In most categories it doesn’t fully exist yet.</p>
-<figure class="fig">
-<div class="cands">
-  <div class="cand"><span class="who">Manufacturer’s agent</span><span class="pay">Paid by the seller</span></div>
-  <div class="cand"><span class="who">Platform intermediary’s agent</span><span class="pay">Usually paid by the seller</span></div>
-  <div class="cand"><span class="who">Human intermediary with AI</span><span class="pay">Often paid on commission</span></div>
-  <div class="cand hl"><span class="who">Customer-aligned agent</span><span class="pay">Paid by the customer</span></div>
-</div>
-<figcaption>Four candidates for the agent you delegate to, sorted by who pays them.</figcaption>
-</figure>
-<p>The line I keep coming back to from The Last Commission is that an agent is aligned with whoever pays for it. An agent paid by the manufacturer is the insurance uncle with a better interface and a worse audit trail. I think the revenue model settles this more than the quality of the model does. An intermediary earning commissions will have a hard time being trusted to decide for you, however good its model gets.</p>
-<p>The airline industry has already run this experiment once. When the aggregators had put the fares side by side, airlines in India moved to zero commission, sixteen international and three domestic carriers in late 2008, and told agents to charge the customer a fee instead. The agents fought it hard, boycotts, protests, a DGCA ruling in their favour in 2010, and they lost anyway. The intermediary who had been paid by the manufacturer either started being paid by the customer or stopped existing. I think the same sequence is about to run in financial services, where there are more intermediaries than travel ever had and where two identical products can carry very different prices depending on the channel. The direct and regular plans of the same mutual fund scheme, same portfolio and same fund manager, can differ by over a percentage point a year in cost.</p>
-<p>This is also why I think the old six-step story in my first essay, where AI “enters on the unsophisticated side” and margins compress, skipped the important part. It matters enormously which agent enters. If the agent that reaches the farmer or the first-time insurance buyer is paid by the other side, the margin doesn’t compress, it just moves to whoever runs the agent. If you remember how Google went from sending you to the best answer to selling the top of the page, you know how that can go. Concavity tells you who gains most from cheaper analysis, and says nothing at all about who keeps the money.</p>
-<h2><span class="num">6</span>Horizontal or vertical?</h2>
-<p>Suppose the customer-aligned agent wins. The next question is how wide it is. I can see three possible answers.</p>
-<p>It could be an agent for one product: something that looks after your mutual funds and nothing else. It could be an agent for one domain: your whole financial life, insurance, loans, investments and taxes together. Or it could be one agent for everything, every buying decision you make across money, shopping and travel, which in practice means ChatGPT, Claude, Gemini or Meta’s assistant.</p>
-<figure class="fig">
-<div class="scope">
-  <div class="step s1"><b>One product</b><span>Your mutual funds</span></div>
-  <div class="step s2"><b>One domain</b><span>Your whole financial life</span></div>
-  <div class="step s3"><b>Everything</b><span>Every buying decision, via a general assistant</span></div>
-</div>
-<figcaption>If the customer-aligned agent wins, how wide is it?</figcaption>
-</figure>
-<p>My lean, and I want to be clear it is a lean, is that the general assistants become the new search engine, the place where discovery happens, and that for consequential financial decisions people end up using something domain-specific. The general assistant answers the first question and then hands off at the first moment the task needs something it can’t easily provide: consented access to your financial data, the ability to move money, or a party that is accountable if it goes wrong. On that view the useful thing to understand about a specialist is what sits on its side of the handoff. Context about the customer. Distribution the customer already trusts. Regulatory permission. Access to the rails, which in India means Account Aggregator, KYC, payments and claims.</p>
-<p>India might be unusually suited to this. Account Aggregator was built for scoped, revocable, purpose-specific consent to share financial data, which is almost exactly the kind of authority you would want to give an agent. Licensing rules mean someone accountable has to be in the sale of insurance. Those things make the handoff stick.</p>
-<p>I should lay out the evidence against my own lean, because it is not small.</p>
-<p>The analogy with search is weaker than it looks. A search engine sent you somewhere else. An assistant answers and increasingly acts, so it doesn’t need to send you anywhere. And when Google decided it cared about travel, it built Google Flights and the metasearch companies that had lived on its traffic got squeezed.</p>
-<p>The best real example I have of an agent switching someone’s insurance was done by a general assistant. In September an American user posted that he had uploaded his auto policy to Meta’s assistant and asked for the same cover cheaper. It found a policy saving him $3,500 a year, bought it and cancelled the old one, in about five minutes. That’s one anecdote, and it’s in the US, where the rules are different. But it was a horizontal assistant that did the deciding, not a specialist.</p>
-<p>So I hold the vertical view more firmly for India than for the US, and more firmly for consequential decisions like protection and borrowing than for simple ones like a renewal. I would not be surprised to be wrong about the edges of it.</p>
-<h2><span class="num">7</span>What changes when the buyer is an agent</h2>
-<p>If even part of buying moves to agents, a lot of how commerce works has to change, because so much of it was built around human buyers and the shortcuts we take.</p>
-<p>A brand, in this light, is a trust substitute. It lets you skip checking something when checking is too expensive. You pay more for the policy from the insurer whose name you know, even when the wording is near identical and the same reinsurer sits behind both, because reading two policy documents side by side is not something people do. An agent does it in seconds. So the premium a brand can charge on a product that is really a commodity should come down.</p>
-<p>The same goes for a long list of things that only work on people. Prices ending in 99. Default options nobody changes. The renewal nobody reads. The bundle nobody unpicks, like the endowment plan, which is savings and insurance sold together because the combination pays a commission neither part would earn on its own. Idle cash sitting in a savings account out of inertia. An agent reads the fine print and never forgets to switch. Margins built on human psychology get harder to defend.</p>
-<p>Aggregation survives this, I think, in a different form. Agents are not going to scan the whole world for every purchase, so someone will build the equivalent of Amazon or IndiaMART for agents, and get paid for it. What I think changes is what the aggregator is selling. Discovery becomes close to free. What becomes scarce is reputation: verified reviews, track records, how a seller has actually behaved. A platform built around reputation signals rather than listings looks more interesting to me now than it did a year ago.</p>
-<p>Two caveats. Agents may develop biases of their own, from their training data and from whatever preferences their operators build in, and assistants already seem to favour particular brands when they recommend developer tools. And sellers will learn to market to agents, the way Stripe won developers by being the easiest thing to integrate. A rewired economy is not the same as a neutral one.</p>
-<p>This also resolves something that bothered me for a while. I was arguing both that agents will compress brand premiums and that trust becomes the scarce thing as AI makes producing everything cheaper. Both can hold, because the trust doesn’t disappear, it moves up the stack. It used to sit with the manufacturer, in the form of a brand, and with the intermediary, in the form of the insurance uncle. When the product becomes something an agent can verify, the trust premium goes to whoever the customer hands the decision to.</p>
-<p>There is a related shift on the other side of the transaction. AI makes watching cheap, not just checking. A tile distributor I know put cameras and computer vision on his shop floor, linked them to his stock system, and pilferage nearly stopped. A lot of business arrangements rest on trust only because monitoring was too expensive: lending against inventory or receivables without being able to see the stock, motor insurance priced on age and claims history rather than how someone actually drives, payments on construction projects held up because nobody can verify progress. Cheap verification helps a buyer before a deal, cheap monitoring helps the lender, insurer or owner after it, and both attack the same cost, the one that forced these markets to fall back on trust in the first place. This one I’m still working through, but I think it belongs in the same argument.</p>
-<h2><span class="num">8</span>Where this doesn’t work</h2>
-<p>A framework is only worth something if it says where it stops. These are the limits I take seriously.</p>
-<p><strong>The agent can read the contract but not the counterparty.</strong> This is the contract enforcement point from earlier, and it is the biggest hole in “AI commoditises products by making them verifiable”. An agent can read a policy perfectly and still not know how the insurer behaves when you claim. In India, where getting a court to enforce a contract can take years, how a company honours its promises is the thing people most need to know and the hardest to verify. My guess is that brand doesn’t disappear in insurance, it migrates there, to claims behaviour. Where enforcement is weak, verification before you sign is the next best thing to recourse afterwards, which is useful but is not the same thing.</p>
-<p><strong>People who know better still can’t always act.</strong> The farmer who knows he should hold his crop can’t wait if he needs cash to repay a loan this month. The business owner who knows she is overpaying can’t switch lenders if her bank holds cross-collateral. In both cases the analysis is right and the decision doesn’t change.</p>
-<p><strong>Regulation delays, it rarely blocks.</strong> Insurance distribution needs a licence, legal advice needs a bar membership. These slow things down. They tend not to stop them, they change who is allowed to build the thing.</p>
-<p><strong>Some intermediary value isn’t analytical.</strong> A mutual fund distributor who talks a panicking client out of redeeming in a crash is providing something behavioural, and it is worth a lot. An investment banker’s value in M&amp;A is often that he knows who the buyers are and has their numbers. A luxury brand’s margin is social. A notary exists because the law says so. The mechanism doesn’t touch margins that were never built on an analytical gap.</p>
-<p><strong>Some decisions really are expert.</strong> Medicine is the clearest case. A patient can read the same literature as the oncologist, and an AI can help them understand the trade-offs well enough to take part in the decision, which matters. But a lot of the credence in medicine is not written down, it is in the examination and the judgement, and the doctor’s advantage there is earned. I’d expect AI to move patients from passive acceptance to informed participation, and I don’t expect it to replace the relationship.</p>
-<p><strong>A more efficient market is not a flatter one.</strong> When the web removed search costs, it didn’t produce a thousand equally successful travel agents, it produced a handful of large winners. Closing intelligence gaps will do something similar. The farmers who combine better analysis with better land, better logistics and a well-run cooperative will capture most of the gain, and the ones who only have the tool will capture less. I don’t think that is a reason to be gloomy. The old world wasn’t fair either, it was just opaque, and the farmer getting a bad price was paying for that opacity. But the end state will have new peaks in it.</p>
-<h2>What I’d look for</h2>
-<p>When I look at an AI product now, these are the questions I end up asking:</p>
-<ul><li>Is there an intelligence gap here, and is someone’s margin built on it?</li><li>Is the deciding information written down, or does someone have to inspect, taste or examine?</li><li>Which side of the transaction does the product work for, and who pays it?</li><li>Does closing the gap change the structure of the market, or only somebody’s margin? In thin-margin businesses like freight forwarding the saving has to be passed on, so share moves. In fat-margin businesses like law, firms keep the saving and the structure barely changes.</li><li>Does the product earn delegation, or only verification? Where on the ladder from supervised to unsupervised does its customer sit, and can it move them up?</li><li>Would a better model release make it unnecessary?</li></ul>
-<h2>Where I’ve landed, and what I haven’t</h2>
-<p>The web made it possible for almost anyone to get at the facts. AI is making it possible for almost anyone to use them, and the people who gain most are the ones who were furthest behind: the farmer, the small manufacturer, the first-time insurance buyer, the sectors that never took to software. I am fairly confident about that part.</p>
-<p>The part I am less sure about is who ends up holding the gains. If customers hand their decisions to an agent paid by the seller, the old margin survives with a new owner. If they hand them to an agent that works for them, a lot of today’s intermediation in finance goes the way of the travel agent’s commission. And if that agent is a single general assistant rather than a set of specialists, the money lands somewhere else again.</p>
-<p>I don’t know yet which of these wins, or in which categories. My guess is that it differs by tier: general assistants for discovery and simple unsupervised purchases, and customer-aligned specialists, some of them humans with AI behind them, for the consequential decisions people will only gradually let go of. That guess is the thing I’d most like to be argued with about.</p>
-<footer>
-  The first version of this essay is at <a href="https://mallucinations.fun/intelligence/">mallucinations.fun/intelligence</a>. The agentic commerce argument is in <a href="https://josephseb.substack.com/p/the-last-commission">The Last Commission</a>. I write at <a href="https://josephseb.substack.com">First Principle, Second Order</a>.
-</footer>
-</article>
+<div class="hud" id="hud"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="k">Joseph Sebastian · second version, December 2026</p>
+      <h1>From information asymmetry to intelligence asymmetry.</h1>
+      <p class="lede">AI commoditises products by making them verifiable, and concentrates value in whoever earns the right to decide on the customer’s behalf. The first half I’m fairly sure of. The second half turns on a question I can’t settle: whose agent will we let decide for us?</p>
+    </div>
+    <div class="panel">
+      <div>
+        <p class="k">How this works</p>
+        <p>Eleven points in three parts:</p>
+        <ul class="secs">
+          <li>Part one: what is different about this shift</li>
+          <li>Part two: where it bites, and how far we let it go</li>
+          <li>Part three: who captures the value</li>
+        </ul>
+        <p>Each point builds as you click. Use the arrow keys, the space bar or the buttons at the bottom right. On a phone, just scroll. The full argument sits under each point.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="divider" id="part1"><div class="wrap">
+  <p class="k">Part one</p>
+  <h2>What is different about this shift</h2>
+  <p>The web solved information asymmetry. AI goes after a different gap: knowing what to do with information that is already free.</p>
+</div></section>
+<section class="stmt" id="s1" data-s="1"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">1</span><h3>Value moves downstream, from those who build the infrastructure to those who use it. Perez doesn’t say where.</h3></div>
+      <div class="beat" data-b="1"><div class="in"><h4>Capital floods into the infrastructure first.</h4><p>Every technological revolution Carlota Perez studied, across two and a half centuries, starts this way. Then comes a turning point, usually a crash and a reckoning with overbuilt capacity.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>AI looks like it is still in the building phase.</h4><p>Most of the money so far has gone to chips, data centres and the model companies. Very little of the economy has been rebuilt on top of it yet.</p></div></div>
+      <div class="beat" data-b="3"><div class="in"><h4>Then the value moves to whoever uses the infrastructure.</h4><p>The railways did more for the retailers and refiners who could suddenly reach a continent than for most railway companies. The internet did more for Google and Amazon than for the companies that laid the fibre.</p></div></div>
+      <div class="beat" data-b="4"><div class="in"><h4>Perez says downstream. She doesn’t say which downstream.</h4><p>Lighting an office and redesigning a factory floor are both applications of electricity, and they captured very different amounts of value. The question is where AI changes who earns the margin.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="4"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">The Perez surge</text>
+  <text x="0" y="44" class="t s">Technological Revolutions and Financial Capital, 2002</text>
+  <g data-show="1">
+    <line x1="30" y1="470" x2="690" y2="470" class="ax"/>
+    <path d="M30 462 C 120 455, 180 420, 240 330 S 330 150, 380 150 S 460 260, 540 230 S 640 170, 690 150" class="ln"/>
+    <line x1="380" y1="110" x2="380" y2="470" class="gl" stroke-dasharray="4 5"/>
+    <text x="110" y="500" class="t s" text-anchor="middle">irruption</text>
+    <text x="280" y="500" class="t s" text-anchor="middle">frenzy</text>
+    <text x="380" y="524" class="t s" text-anchor="middle">turning point</text>
+    <text x="490" y="500" class="t s" text-anchor="middle">synergy</text>
+    <text x="630" y="500" class="t s" text-anchor="middle">maturity</text>
+    <rect x="30" y="540" width="350" height="4" rx="2" class="bar soft"/><text x="30" y="572" class="t s">installation: capital builds</text>
+  </g>
+  <g data-show="2">
+    <circle cx="300" cy="212" r="10" class="dot r"/>
+    <circle cx="300" cy="212" r="18" fill="none" stroke="var(--rust)" stroke-width="1.5" opacity=".45"/>
+    <text x="60" y="190" class="t k">AI is about here</text>
+    <text x="60" y="214" class="t m">chips, data centres, models</text>
+  </g>
+  <g data-show="3">
+    <rect x="390" y="540" width="300" height="4" rx="2" class="bar g"/><text x="690" y="572" class="t s" text-anchor="end">deployment: users capture value</text>
+    <text x="470" y="120" class="t g">railways: retailers, refiners</text>
+    <text x="470" y="144" class="t g">internet: Google, Amazon</text>
+  </g>
+  <g data-show="4">
+    <rect x="470" y="300" width="200" height="110" rx="12" class="pill soft"/>
+    <text x="570" y="360" class="t big" text-anchor="middle">?</text>
+    <text x="570" y="396" class="t s" text-anchor="middle">which applications</text>
+  </g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>Every major technology revolution follows the same arc. Capital floods into infrastructure first. Then, after a turning point that usually involves a financial crisis, value moves from the builders of the infrastructure to its users. Carlota Perez documented this across five revolutions over two and a half centuries.</p>
+      <p>The railways did more for the businesses built on top of them, the national retailers and the oil refiners who could suddenly reach a continent, than for most of the railway companies. The internet did more for Google and Amazon than for the companies that laid the fibre. AI looks like it is still in the building phase: most of the money has gone to chips, data centres and the model companies.</p>
+      <p>Perez is useful for direction. It tells you value will move downstream. It doesn’t tell you which downstream. A company that uses electricity to light its office and one that uses it to redesign its factory floor are both applications of electricity, and they captured very different amounts of value. So the question I care about is narrower: among all the places AI will be used, where does it change who earns the margin, rather than just making the existing players a bit faster?</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>Look downstream. The useful question is which applications change who earns the margin.</div>
+      <div class="nm"><b>What I left out</b>The first version quoted Nvidia’s margin, hyperscaler capex and a 10 to 1 ratio of infrastructure spend to application revenue. I dropped them: the figures were dated or loosely sourced, and the 10 to 1 ratio didn’t square with other estimates I had cited.</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="stmt" id="s2" data-s="2"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">2</span><h3>The web went after information asymmetry, and it won.</h3></div>
+      <div class="beat" data-b="1"><div class="in"><h4>Three fingerprints of an information gap.</h4><p>A value chain with many intermediaries. A large pool of commissions or brokerage. A fragmented market with many small players. Where you see these, someone is being paid to carry information across a gap.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>The web took the gap away.</h4><p>Travel agents who knew which flights had seats. The touts outside cinema halls who knew which shows were sold out. Stockbrokers whose value was access to prices. Even how couples meet changed, once the people you could meet weren’t limited to the ones your friends knew.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="2"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">A diagnostic you can reuse</text>
+  <rect x="0" y="60" width="330" height="420" rx="12" class="cell"/>
+  <text x="24" y="98" class="t k">Fingerprints</text>
+  <g data-show="1">
+    <circle cx="34" cy="146" r="7" class="dot g"/><text x="52" y="151" class="t">many intermediaries</text>
+    <circle cx="34" cy="196" r="7" class="dot g"/><text x="52" y="201" class="t">a fat commission pool</text>
+    <circle cx="34" cy="246" r="7" class="dot g"/><text x="52" y="251" class="t">a fragmented market</text>
+    <text x="24" y="440" class="t s">someone is paid to carry</text>
+    <text x="24" y="462" class="t s">information across a gap</text>
+  </g>
+  <g data-show="2">
+    <rect x="370" y="60" width="330" height="420" rx="12" class="cell hi"/>
+    <text x="394" y="98" class="t k w">What the web removed</text>
+    <text x="394" y="151" class="t w">the agent’s seat knowledge</text>
+    <text x="394" y="201" class="t w">the cinema tout</text>
+    <text x="394" y="251" class="t w">the broker’s price access</text>
+    <text x="394" y="301" class="t w">who you could meet</text>
+    <text x="394" y="440" class="t s" style="fill:#fff;opacity:.85">once the facts were on one</text>
+    <text x="394" y="462" class="t s" style="fill:#fff;opacity:.85">screen, the margin went</text>
+  </g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>Economics has a well-worked theory of what happens when one side of a transaction knows more than the other. Akerlof, Spence and Stiglitz won a Nobel for it. Used cars, insurance, credit: wherever one party knows something the other doesn’t, you get intermediaries, you get margins, and sometimes the market just breaks down.</p>
+      <p>I think of a few signs that a market runs on information asymmetry: a value chain with a lot of intermediaries in it, a large pool of commissions or brokerage, and a fragmented market with many small players.</p>
+      <p>The web did a lot of damage to that kind of asymmetry. Travel agents who made money from knowing which flights had seats lost that edge once the fares were on one screen. The touts outside Indian cinema halls disappeared. Stockbrokers whose value was access to prices saw their commissions collapse. Even how couples meet changed.</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>The fingerprints are a screen. They tell you where a gap was, and whether the web already closed it.</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="stmt" id="s3" data-s="3"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">3</span><h3>The facts are now free. Knowing what to do with them is not. That is intelligence asymmetry.</h3></div>
+      <div class="beat" data-b="1"><div class="in"><h4>The insurance buyer.</h4><p>A salaried professional can download the ULIP brochure and read every commission disclosure. What they can’t do is work out its effective return, or compare it with a term plan plus a SIP.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>The cardamom farmer.</h4><p>A smallholder in Idukki can see the auction price on the Spices Board website. What they can’t do is put it together with the monsoon, the Guatemalan crop, the futures curve and warehouse stocks.</p></div></div>
+      <div class="beat" data-b="3"><div class="in"><h4>The small manufacturer.</h4><p>An auto parts maker in Rajkot can read every clause of a working capital loan. What the owner can’t do is work out what it really costs once the fees and the prepayment penalty are in.</p></div></div>
+      <div class="beat" data-b="4"><div class="in"><h4>Everyone is boundedly rational. The bounds sit in different places.</h4><p>A Cargill trading desk and a farmer in Idukki both decide with limited time and attention. The distance between where their limits land is where the margin gets made. I call it differential rationality.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="3"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">The data is right there</text>
+  <text x="190" y="70" class="t g">has the information</text>
+  <text x="460" y="70" class="t r">can’t do the analysis</text>
+  <line x1="0" y1="86" x2="700" y2="86" class="gl"/>
+  <g data-show="1">
+    <text x="0" y="130" class="t k">Insurance</text><text x="0" y="152" class="t k">buyer</text>
+    <text x="190" y="130" class="t s">brochure, charges,</text><text x="190" y="152" class="t s">commission disclosures</text>
+    <text x="460" y="130" class="t s">effective return against</text><text x="460" y="152" class="t s">a term plan plus a SIP</text>
+    <line x1="0" y1="186" x2="700" y2="186" class="gl"/>
+  </g>
+  <g data-show="2">
+    <text x="0" y="230" class="t k">Cardamom</text><text x="0" y="252" class="t k">farmer</text>
+    <text x="190" y="230" class="t s">today’s auction price,</text><text x="190" y="252" class="t s">on a government site</text>
+    <text x="460" y="230" class="t s">price with monsoon, Guatemala,</text><text x="460" y="252" class="t s">futures and warehouse stock</text>
+    <line x1="0" y1="286" x2="700" y2="286" class="gl"/>
+  </g>
+  <g data-show="3">
+    <text x="0" y="330" class="t k">Rajkot</text><text x="0" y="352" class="t k">manufacturer</text>
+    <text x="190" y="330" class="t s">every clause of</text><text x="190" y="352" class="t s">the loan agreement</text>
+    <text x="460" y="330" class="t s">the true cost, with fees</text><text x="460" y="352" class="t s">and the prepayment penalty</text>
+    <line x1="0" y1="386" x2="700" y2="386" class="gl"/>
+    <rect x="0" y="440" width="700" height="96" rx="12" class="pill soft"/>
+    <text x="24" y="480" class="t k">The web fixed the left column.</text>
+    <text x="24" y="508" class="t m">AI is the first thing that goes after the right one.</text>
+  </g>
+</svg></div>
+<div class="scene" data-from="4" data-to="4"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">Differential rationality</text>
+  <text x="0" y="44" class="t s">how much of a decision each can actually process</text>
+  <line x1="0" y1="470" x2="700" y2="470" class="ax"/>
+  <rect x="80" y="130" width="160" height="340" rx="8" class="bar"/>
+  <text x="160" y="500" class="t s" text-anchor="middle">trading desk</text>
+  <rect x="420" y="400" width="160" height="70" rx="8" class="bar soft"/>
+  <text x="500" y="500" class="t s" text-anchor="middle">smallholder</text>
+  <path d="M500 395 L500 140" class="arr" stroke-dasharray="5 5"/>
+  <line x1="240" y1="130" x2="520" y2="130" class="gl" stroke-dasharray="4 5"/>
+  <text x="520" y="230" class="t r">the gap is the</text>
+  <text x="520" y="254" class="t r">intelligence tax</text>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>In a lot of markets the information is now freely available and the gap in outcomes between sophisticated and unsophisticated buyers is still wide. In some it has got wider. The data is sitting right there. What is missing is the ability to make sense of it. That is the distinction I care about, between information asymmetry, which is about knowing the facts, and intelligence asymmetry, which is about knowing what to do with them. The web did a lot about the first, and AI is the first technology I’ve seen that goes after the second.</p>
+      <p>I find it useful to think about this as an extension of Herbert Simon’s bounded rationality. Everyone decides with limited time and a limited ability to process what is in front of them. In practice the limit sits in very different places for different people. A commodity desk at Cargill and a smallholder in Idukki are both boundedly rational, but the distance between where their limits land is enormous, and that distance is where the margin gets made.</p>
+      <p>One clarification I got wrong in my own head for a while. My lens on Indian markets is trust, and trust rests on two separate things: information asymmetry, and contract enforcement. Intelligence asymmetry refines only the first. If a painter charges you a premium because you can’t easily take him to court when the job goes wrong, that is an enforcement problem, and reading the quotation more carefully doesn’t fix it.</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>Look for markets where the facts are already public and the margin still holds. That margin is paying for analysis the buyer can’t do.</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="stmt" id="s4" data-s="4"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">4</span><h3>The biggest gains go to whoever was furthest behind, though the sophisticated side moves first.</h3></div>
+      <div class="beat" data-b="1"><div class="in"><h4>For most everyday decisions, the returns to analysis are concave.</h4><p>A decision made with almost no analysis is often bad. One made with a reasonable amount is usually fine. Expert analysis makes it a bit better than fine.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>So the same step is worth far more at the bottom.</h4><p>Take the farmer from a bad pricing call most of the time to a decent one most of the time, and it changes the year. Make Cargill’s desk a little more accurate and Cargill barely notices. Brynjolfsson, Li and Raymond found the same shape in a call centre: the AI gains went mostly to the newest, least skilled agents.</p></div></div>
+      <div class="beat" data-b="3"><div class="in"><h4>It extends to sectors that missed the last wave.</h4><p>Logistics, construction, small manufacturing. Software asked them to fill forms and log in to dashboards. AI can work on what they already do: WhatsApp messages, calls, emails and voice notes.</p></div></div>
+      <div class="beat" data-b="4"><div class="in"><h4>The catch: the sophisticated side adopts first.</h4><p>Walmart negotiated with smaller suppliers through AI bots before those suppliers had anything similar. A bank RM with a propensity score sells better. The gap can widen before it closes, and which way it ends depends on whose side the tools are on.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="4"><svg viewBox="0 0 700 600">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--green)"/></marker>
+  </defs>
+  <text x="0" y="22" class="t k">Concave returns to analysis</text>
+  <text x="0" y="44" class="t s">illustrative, not measured</text>
+  <g data-show="1">
+    <line x1="50" y1="520" x2="690" y2="520" class="ax"/>
+    <line x1="50" y1="90" x2="50" y2="520" class="ax"/>
+    <path d="M60,520.0 L66,504.3 L72,489.2 L78,474.8 L84,460.9 L90,447.5 L96,434.7 L102,422.3 L108,410.5 L114,399.1 L120,388.1 L126,377.6 L132,367.5 L138,357.8 L144,348.5 L150,339.5 L156,330.9 L162,322.6 L168,314.7 L174,307.1 L180,299.7 L186,292.7 L192,285.9 L198,279.4 L204,273.2 L210,267.2 L216,261.4 L222,255.8 L228,250.5 L234,245.4 L240,240.5 L246,235.8 L252,231.2 L258,226.9 L264,222.7 L270,218.6 L276,214.8 L282,211.1 L288,207.5 L294,204.1 L300,200.8 L306,197.6 L312,194.5 L318,191.6 L324,188.8 L330,186.1 L336,183.5 L342,181.0 L348,178.6 L354,176.3 L360,174.1 L366,172.0 L372,170.0 L378,168.0 L384,166.1 L390,164.3 L396,162.6 L402,160.9 L408,159.3 L414,157.8 L420,156.3 L426,154.9 L432,153.5 L438,152.2 L444,150.9 L450,149.7 L456,148.5 L462,147.4 L468,146.3 L474,145.3 L480,144.3 L486,143.4 L492,142.5 L498,141.6 L504,140.7 L510,139.9 L516,139.1 L522,138.4 L528,137.7 L534,137.0 L540,136.3 L546,135.7 L552,135.1 L558,134.5 L564,133.9 L570,133.3 L576,132.8 L582,132.3 L588,131.8 L594,131.4 L600,130.9 L606,130.5 L612,130.1 L618,129.7 L624,129.3 L630,128.9 L636,128.6 L642,128.3 L648,127.9 L654,127.6 L660,127.3 L666,127.0 L672,126.8 L678,126.5 L684,126.2 L690,126.0" class="ln"/>
+    <text x="690" y="550" class="t s" text-anchor="end">analytical capability</text>
+    <text x="60" y="104" class="t s">decision quality</text>
+  </g>
+  <g data-show="2">
+    <circle cx="90" cy="447" r="8" class="dot o"/>
+    <circle cx="210" cy="267" r="8" class="dot g"/>
+    <path d="M90 447 L90 267 L196 267" class="arr g"/>
+    <text x="104" y="387" class="t g">the farmer</text>
+    <circle cx="540" cy="136" r="8" class="dot o"/>
+    <circle cx="660" cy="127" r="8" class="dot"/>
+    <text x="600" y="171" class="t k" text-anchor="middle">Cargill’s desk</text>
+    <text x="600" y="193" class="t s" text-anchor="middle">same step, small gain</text>
+  </g>
+  <g data-show="3">
+    <rect x="250" y="390" width="420" height="96" rx="12" class="pill"/>
+    <text x="270" y="428" class="t k">Sectors that missed SaaS</text>
+    <text x="270" y="456" class="t s">AI reads the WhatsApp, the calls, the voice notes</text>
+  </g>
+  <g data-show="4">
+    <text x="420" y="300" class="t r">sophisticated side first:</text>
+    <text x="420" y="324" class="t r">the gap can widen first</text>
+  </g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>If AI makes analysis cheap, who benefits most? I think the people who had the least of it. The returns to better analysis are concave for most everyday decisions: the first step, from nothing to something, is worth far more than the last step, from very good to slightly better.</p>
+      <p>There is decent evidence for this at the level of workers. Erik Brynjolfsson, Danielle Li and Lindsey Raymond studied customer service agents given an AI assistant and found the gains concentrated among the newest and least skilled, while the best performers barely improved.</p>
+      <p>I would extend it from analysis to digital sophistication. The sectors with the most to gain are the ones that missed the SaaS wave, because software asked them to change how they worked, and AI can work on what they already do.</p>
+      <p>The honest counterweight is that the sophisticated side usually adopts first. Walmart used AI negotiation bots with smaller suppliers, through a company called Pactum, well before those suppliers had anything comparable. I still think the gap closes over time, because the cost of analysis keeps falling and there is a lot of money in serving the less sophisticated side. But I hold this less firmly than I did. Which way it goes depends on who builds the tools that reach the customer, and on whose behalf they act.</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>The biggest change is where AI reaches the less sophisticated side of a transaction, and the sectors software never reached.</div>
+      <div class="nm"><b>Sources</b>Brynjolfsson, Li and Raymond, Generative AI at Work (NBER 2023; QJE 2025). Walmart and Pactum: Harvard Business Review, 2022. The curve is my illustration.</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="divider two" id="part2"><div class="wrap">
+  <p class="k">Part two</p>
+  <h2>Where it bites, and how far we let it go</h2>
+  <p>Which goods it changes, how much of a purchase people will hand to an agent, and what gets rewired when they do.</p>
+</div></section>
+<section class="stmt p2" id="s5" data-s="5"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">5</span><h3>Intelligence asymmetry lives in credence goods whose credence is written down.</h3></div>
+      <div class="beat" data-b="1"><div class="in"><h4>At one end, search goods.</h4><p>Quality you can check before buying. Once prices and specifications were on a screen, the web solved these.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>At the other end, experience goods.</h4><p>Quality you only know after using them. No agent can tell you how a sofa feels to sit on. These stay with people and reputation.</p></div></div>
+      <div class="beat" data-b="3"><div class="in"><h4>In the middle, credence goods.</h4><p>Quality you can’t judge properly even after buying. Car repairs, medical treatment, insurance, loans. This is where the gap persists.</p></div></div>
+      <div class="beat" data-b="4"><div class="in"><h4>Where the credence is written down, an agent can read what you couldn’t.</h4><p>An exclusion clause, a sub-limit, a prepayment penalty. In insurance and lending the document is the product itself. That is where I think the mechanism bites first.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="4"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">Three kinds of goods</text>
+  <text x="0" y="44" class="t s">Nelson 1970; Darby and Karni 1973</text>
+  <g data-show="1">
+    <rect x="0" y="100" width="200" height="250" rx="12" class="cell"/>
+    <text x="100" y="146" class="t k" text-anchor="middle">Search</text>
+    <text x="100" y="180" class="t s" text-anchor="middle">judge before buying</text>
+    <text x="100" y="300" class="t g" text-anchor="middle">solved by the web</text>
+  </g>
+  <g data-show="2">
+    <rect x="500" y="100" width="200" height="250" rx="12" class="cell"/>
+    <text x="600" y="146" class="t k" text-anchor="middle">Experience</text>
+    <text x="600" y="180" class="t s" text-anchor="middle">judge only after use</text>
+    <text x="600" y="300" class="t m" text-anchor="middle">stays with people</text>
+  </g>
+  <g data-show="3" data-hide="4">
+    <rect x="250" y="100" width="200" height="250" rx="12" class="cell empty"/>
+    <text x="350" y="146" class="t k" text-anchor="middle">Credence</text>
+    <text x="350" y="180" class="t s" text-anchor="middle">hard to judge even after</text>
+    <text x="350" y="300" class="t r" text-anchor="middle">the gap persists</text>
+  </g>
+  <g data-show="4">
+    <rect x="250" y="100" width="200" height="250" rx="12" class="cell hi"/>
+    <text x="350" y="146" class="t k w" text-anchor="middle">Credence</text>
+    <text x="350" y="180" class="t s" text-anchor="middle" style="fill:#fff;opacity:.85">hard to judge even after</text>
+    <text x="350" y="290" class="t w" text-anchor="middle">written down:</text>
+    <text x="350" y="314" class="t w k" text-anchor="middle">AI can read it</text>
+    <rect x="0" y="400" width="700" height="140" rx="12" class="pill soft"/>
+    <text x="24" y="440" class="t k">Insurance and lending first.</text>
+    <text x="24" y="468" class="t m">The policy and the loan terms are the product.</text>
+    <text x="24" y="508" class="t s">Medicine is credence too, but much of it is in the examination,</text>
+    <text x="24" y="528" class="t s">not on paper, so AI helps less there.</text>
+  </g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>The cleanest way I have found to say where intelligence asymmetry lives comes from an old classification in economics. Phillip Nelson in 1970 split goods into search goods, whose quality you can check before you buy, and experience goods, which you only understand after using them. Michael Darby and Edi Karni added a third category in 1973, credence goods, whose quality you can’t judge properly even after buying. Strictly these are characteristics, and most goods mix all three, but some goods are dominated by one.</p>
+      <p>The web largely solved search goods. Experience goods mostly stay with people and with reputation. Credence goods are the interesting middle. Where the thing that decides quality is written down, an exclusion clause, a sub-limit, a prepayment penalty, an AI can read what a human buyer could not. In insurance and lending the document is the product itself.</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>Ask whether the deciding information is written down, or whether someone has to inspect, taste or examine.</div>
+      <div class="nm"><b>Caveat</b>Credence is a characteristic, and most goods mix all three. A car repair has a search part (the price), an experience part (does it drive) and a credence part (did the brakes need replacing).</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="stmt p2" id="s6" data-s="6"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">6</span><h3>How far we let an agent go depends on the purchase: unsupervised, assisted or supervised.</h3></div>
+      <div class="beat" data-b="1"><div class="in"><h4>Unsupervised: the agent does it and you don’t check.</h4><p>Utility bills, daily groceries, renewing a standard policy you already understand. Something like all of the work.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>Assisted: the agent does it and you look it over.</h4><p>A domestic trip. It finds the flights, the hotel and the timings, and you say yes. Maybe eighty per cent.</p></div></div>
+      <div class="beat" data-b="3"><div class="in"><h4>Supervised: the agent finds options and you decide.</h4><p>A car, a house, furniture. Maybe twenty per cent. What the web platforms never solved end to end probably stays here.</p></div></div>
+      <div class="beat" data-b="4"><div class="in"><h4>Four things move a purchase up or down.</h4><p>Can the agent perceive the whole product? Is it familiar or new, Mumbai for the twentieth time or Japan for the first? Is it cheap to undo? And is it a decision you even want to make?</p></div></div>
+      <div class="beat" data-b="5"><div class="in"><h4>People climb the ladder in steps.</h4><p>Most people I talk to use AI to check a decision, not to make one. Delegation gets earned the way trust between people does: one result that turns out right, then another, and eventually you stop checking.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="5"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">How much of the purchase the agent does</text>
+  <text x="0" y="44" class="t s">percentages are illustrative</text>
+  <g data-show="1">
+    <rect x="0" y="80" width="700" height="96" rx="12" class="bar g"/>
+    <text x="24" y="120" class="t k w">Unsupervised</text>
+    <text x="24" y="148" class="t s" style="fill:#fff;opacity:.85">bills, groceries, a renewal you understand</text>
+    <text x="676" y="136" class="t num w" text-anchor="end">~100%</text>
+  </g>
+  <g data-show="2">
+    <rect x="0" y="196" width="560" height="96" rx="12" class="bar" style="fill:var(--green);opacity:.7"/>
+    <text x="24" y="236" class="t k w">Assisted</text>
+    <text x="24" y="264" class="t s" style="fill:#fff;opacity:.9">a domestic trip</text>
+    <text x="580" y="252" class="t num">~80%</text>
+  </g>
+  <g data-show="3">
+    <rect x="0" y="312" width="140" height="96" rx="12" class="bar soft"/>
+    <text x="24" y="352" class="t k">Supervised</text>
+    <text x="160" y="352" class="t num">~20%</text>
+    <text x="160" y="380" class="t s">a car, a house, a sofa</text>
+  </g>
+  <g data-show="4" data-hide="5">
+    <text x="0" y="460" class="t k">What moves it</text>
+    <text x="0" y="488" class="t s">can the agent perceive it · familiar or new</text>
+    <text x="0" y="512" class="t s">cheap to undo · a decision you want to make</text>
+  </g>
+  <g data-show="5">
+    <path d="M630 520 L630 420" class="arr g"/>
+    <text x="0" y="470" class="t k">Check first, then decide</text>
+    <text x="0" y="498" class="t s">delegation is earned one right answer at a time</text>
+  </g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>Everything up to here is about verification. AI makes it cheap for a buyer to check a product, read the contract, compare the options. But the thing that actually moves money in a market is the decision, and the more interesting question is how much of it people will hand over. I think about this as three tiers: unsupervised, where the agent does the whole thing; assisted, where it does the work and you verify; and supervised, where it helps you find options and you decide.</p>
+      <p>Four things push a purchase up or down the ladder. Whether an agent can perceive the product at all: an agent buying a term plan can read the whole product, exclusions on page fourteen included; an agent buying a sofa is working with a handicap. Whether it is familiar or new. Whether it is cheap and reversible or expensive and consequential. And whether it is a decision I even want to make: people put off life insurance and retirement planning, and better analysis doesn’t make anyone want to face those.</p>
+      <p>This is also how two things I believe fit together. The Last Commission argued that motor and travel insurance will be among the first things bought agentically. Those are classic unsupervised purchases, and they will probably go first. But the unsupervised tier is also where there is the least trust to earn. The bigger prize is the agent a customer lets into the assisted tier for consequential financial decisions, because once you let something decide for you there, you stop comparing it against other agents every time.</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>Ask whether a product earns delegation or only verification, and whether it can move its customer up the ladder.</div>
+      <div class="ex"><b>A rule of thumb</b>Whatever the web platforms could not solve probably stays supervised. Cars and houses never moved online end to end, despite twenty years of trying.</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="stmt p2" id="s7" data-s="7"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">7</span><h3>An economy built for human buyers gets rewired when the buyer is an agent.</h3></div>
+      <div class="beat" data-b="1"><div class="in"><h4>A brand is a trust substitute.</h4><p>It lets you skip checking something when checking is too expensive. You pay more for the insurer whose name you know, even when the wording is near identical and the same reinsurer sits behind both. An agent reads both in seconds.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>A lot of selling only works on people.</h4><p>Prices ending in 99. Defaults nobody changes. The renewal nobody reads. The bundle nobody unpicks, like an endowment plan, which is savings and insurance sold together because the combination pays a commission. An agent never forgets to switch.</p></div></div>
+      <div class="beat" data-b="3"><div class="in"><h4>Aggregation survives, but what it sells changes.</h4><p>Agents won’t scan the world for every purchase, so someone builds the marketplace for agents. Discovery gets close to free. Reputation, verified reviews and track records become the scarce thing.</p></div></div>
+      <div class="beat" data-b="4"><div class="in"><h4>The trust doesn’t disappear. It moves up the stack.</h4><p>It used to sit with the brand and with the insurance uncle. When the product becomes something an agent can verify, the trust premium goes to whoever the customer hands the decision to.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="4"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">Built for a human buyer</text>
+  <g data-show="1" data-hide="2">
+    <rect x="0" y="80" width="330" height="200" rx="12" class="cell"/>
+    <text x="24" y="120" class="t k">The insurer you know</text>
+    <text x="24" y="150" class="t s">pays for the name</text>
+    <text x="24" y="250" class="t num r">₹ more</text>
+    <rect x="370" y="80" width="330" height="200" rx="12" class="cell"/>
+    <text x="394" y="120" class="t k">The one you don’t</text>
+    <text x="394" y="150" class="t s">same wording, same reinsurer</text>
+    <text x="394" y="250" class="t num">₹ less</text>
+  </g>
+  <g data-show="2" data-hide="4">
+    <text x="0" y="90" class="t">prices ending in 99</text>
+    <text x="0" y="130" class="t">the default nobody changes</text>
+    <text x="0" y="170" class="t">the renewal nobody reads</text>
+    <text x="0" y="210" class="t">the bundle nobody unpicks</text>
+    <text x="0" y="250" class="t">idle cash left out of inertia</text>
+    <line x1="0" y1="85" x2="160" y2="85" class="ln r thin" style="opacity:.8"/>
+    <line x1="0" y1="125" x2="215" y2="125" class="ln r thin" style="opacity:.8"/>
+    <line x1="0" y1="165" x2="205" y2="165" class="ln r thin" style="opacity:.8"/>
+    <line x1="0" y1="205" x2="215" y2="205" class="ln r thin" style="opacity:.8"/>
+    <line x1="0" y1="245" x2="230" y2="245" class="ln r thin" style="opacity:.8"/>
+    <text x="0" y="300" class="t s">an agent reads the fine print and never forgets to switch</text>
+  </g>
+  <g data-show="3" data-hide="4">
+    <rect x="0" y="360" width="330" height="140" rx="12" class="pill soft"/>
+    <text x="24" y="400" class="t k">Aggregators sold</text>
+    <text x="24" y="430" class="t m">discovery</text>
+    <rect x="370" y="360" width="330" height="140" rx="12" class="pill g"/>
+    <text x="394" y="400" class="t k w">For agents, they sell</text>
+    <text x="394" y="430" class="t w">reputation</text>
+  </g>
+  <g data-show="4">
+    <rect x="0" y="120" width="700" height="80" rx="12" class="cell"/>
+    <text x="24" y="168" class="t">the brand · the insurance uncle</text>
+    <path d="M350 214 L350 300" class="arr g"/>
+    <rect x="0" y="316" width="700" height="80" rx="12" class="cell hi"/>
+    <text x="24" y="364" class="t w k">whoever the customer hands the decision to</text>
+    <text x="0" y="460" class="t m">Trust moves up the stack.</text>
+  </g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>A brand, in this light, is a trust substitute. You pay more for the policy from the insurer whose name you know, even when the wording is near identical and the same reinsurer sits behind both, because reading two policy documents side by side is not something people do. An agent does it in seconds. So the premium a brand can charge on what is really a commodity should come down.</p>
+      <p>The same goes for a long list of things that only work on people. Prices ending in 99. Default options nobody changes. The renewal nobody reads. The bundle nobody unpicks. Idle cash sitting in a savings account out of inertia. Margins built on human psychology get harder to defend.</p>
+      <p>Aggregation survives this, I think, in a different form. Agents are not going to scan the whole world for every purchase, so someone builds the equivalent of a marketplace for agents and gets paid for it. Discovery becomes close to free. Reputation becomes scarce: verified reviews, track records, how a seller has actually behaved.</p>
+      <p>This resolves something that bothered me for a while. I was arguing both that agents will compress brand premiums and that trust becomes the scarce thing as AI makes producing everything cheaper. Both can hold, because the trust moves up the stack, from the manufacturer and the intermediary to whoever the customer hands the decision to.</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>Margins that depend on the buyer not reading, not comparing or not switching are exposed.</div>
+      <div class="nm"><b>Two caveats</b>Agents may develop biases of their own, from training data and from what their operators build in. And sellers will learn to market to agents, the way Stripe won developers by being the easiest thing to integrate.</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="stmt p2 lite" id="s8" data-s="8"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">8</span><h3>Watching gets cheap too, so some trust can be replaced by monitoring.</h3><p class="tag"><span>Still working through</span></p></div>
+      <div class="beat" data-b="1"><div class="in"><h4>Verification helps the buyer before a deal. Monitoring helps the other side after it.</h4><p>A lot of business arrangements rest on trust only because watching was too expensive.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>A tile distributor I know put cameras on his shop floor.</h4><p>Computer vision linked to his stock system, and pilferage nearly stopped. The same logic applies to lending against stock you can now see, motor insurance priced on how someone drives, and construction payments released as progress is verified.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="2"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">Both attack the cost that forced trust</text>
+  <g data-show="1">
+    <line x1="30" y1="200" x2="670" y2="200" class="ax"/>
+    <circle cx="350" cy="200" r="12" class="dot"/>
+    <text x="350" y="240" class="t k" text-anchor="middle">the deal</text>
+    <text x="150" y="160" class="t k" text-anchor="middle">before: verification</text>
+    <text x="150" y="184" class="t s" text-anchor="middle">the buyer checks</text>
+    <text x="550" y="160" class="t g" text-anchor="middle">after: monitoring</text>
+    <text x="550" y="184" class="t s" text-anchor="middle">the lender, insurer, owner watches</text>
+  </g>
+  <g data-show="2">
+    <rect x="0" y="300" width="700" height="250" rx="12" class="cell"/>
+    <text x="24" y="342" class="t">shop floor: pilferage nearly stopped</text>
+    <text x="24" y="392" class="t">lending against stock you can see</text>
+    <text x="24" y="442" class="t">motor cover priced on actual driving</text>
+    <text x="24" y="492" class="t">payments released as progress is verified</text>
+    <text x="24" y="530" class="t s">privacy, labour pushback and regulation will slow some of these</text>
+  </g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>AI makes watching cheap as well as checking. A tile distributor I know put cameras and computer vision on his shop floor, linked them to his stock system, and pilferage nearly stopped. A lot of business arrangements rest on trust only because monitoring was too expensive: lending against inventory or receivables without being able to see the stock, motor insurance priced on age and claims history rather than how someone drives, payments on construction projects held up because nobody can verify progress.</p>
+      <p>Cheap verification helps a buyer before a deal, cheap monitoring helps the lender, insurer or owner after it, and both attack the same cost, the one that forced these markets to fall back on trust in the first place. This one I’m still working through.</p>
+    </div>
+    <aside class="side">
+      <div class="nm"><b>Still working through</b>I think this belongs in the same argument, but I haven’t tested it the way I have the rest.</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="divider three" id="part3"><div class="wrap">
+  <p class="k">Part three</p>
+  <h2>Who captures the value</h2>
+  <p>Whose agent the customer trusts, how wide that agent is, and where the whole argument stops working.</p>
+</div></section>
+<section class="stmt p3" id="s9" data-s="9"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">9</span><h3>Whose agent will the customer trust?</h3><span class="sub">The question I think matters most.</span></div>
+      <div class="beat" data-b="1"><div class="in"><h4>At some point the customer hands a decision to someone.</h4><p>The question is whose agent that is.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>Take a flight.</h4><p>Do I trust British Airways’ agent? Expedia’s? A travel broker who now runs on AI and can handle five times the clients? Or a new agent that works only for me?</p></div></div>
+      <div class="beat" data-b="3"><div class="in"><h4>The manufacturer’s agent, and the platform’s.</h4><p>The airline’s or the insurer’s own bot knows its product best and sells only its own. Expedia’s or Policybazaar’s agent is software at scale, usually still paid by the manufacturer.</p></div></div>
+      <div class="beat" data-b="4"><div class="in"><h4>A human amplified by AI, and an agent of your own.</h4><p>AI does the analysis and the broker, adviser or finfluencer keeps the relational part, like talking a panicking client out of selling. If they’re paid on commission, the alignment problem comes with them. The fourth is paid by the customer, and in most categories doesn’t fully exist yet.</p></div></div>
+      <div class="beat" data-b="5"><div class="in"><h4>An agent is aligned with whoever pays for it.</h4><p>An agent paid by the manufacturer is the insurance uncle with a better interface and a worse audit trail. I think the revenue model settles this more than the quality of the model does.</p></div></div>
+      <div class="beat" data-b="6"><div class="in"><h4>Airlines ran this experiment once.</h4><p>Indian carriers moved to zero commission in late 2008 and told agents to charge customers a fee. The agents fought it, won a DGCA ruling in 2010, and lost anyway. The intermediary paid by the manufacturer either started being paid by the customer or stopped existing.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="6"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">Whose agent?</text>
+  <g data-show="1" data-hide="3">
+    <text x="350" y="250" class="t big" text-anchor="middle">Whose agent?</text>
+    <text x="350" y="300" class="t m" text-anchor="middle">the customer hands the decision to someone</text>
+  </g>
+  <g data-show="2" data-hide="3">
+    <text x="350" y="380" class="t m" text-anchor="middle">the airline · Expedia · a broker on AI · my own</text>
+  </g>
+  <g data-show="3">
+    <rect x="0" y="60" width="160" height="170" rx="12" class="cell"/>
+    <text x="80" y="100" class="t k" text-anchor="middle">Manufacturer</text>
+    <text x="80" y="128" class="t s" text-anchor="middle">the airline,</text>
+    <text x="80" y="148" class="t s" text-anchor="middle">an insurer’s bot</text>
+    <rect x="180" y="60" width="160" height="170" rx="12" class="cell"/>
+    <text x="260" y="100" class="t k" text-anchor="middle">Platform</text>
+    <text x="260" y="128" class="t s" text-anchor="middle">Expedia,</text>
+    <text x="260" y="148" class="t s" text-anchor="middle">Policybazaar</text>
+  </g>
+  <g data-show="4">
+    <rect x="360" y="60" width="160" height="170" rx="12" class="cell"/>
+    <text x="440" y="100" class="t k" text-anchor="middle">Human + AI</text>
+    <text x="440" y="128" class="t s" text-anchor="middle">broker, adviser,</text>
+    <text x="440" y="148" class="t s" text-anchor="middle">finfluencer</text>
+    <rect x="540" y="60" width="160" height="170" rx="12" class="cell empty"/>
+    <text x="620" y="100" class="t k" text-anchor="middle">Your own</text>
+    <text x="620" y="128" class="t s" text-anchor="middle">aligned with you,</text>
+    <text x="620" y="148" class="t s" text-anchor="middle">still being built</text>
+  </g>
+  <g data-show="5">
+    <text x="80" y="204" class="t r" text-anchor="middle">seller pays</text>
+    <text x="260" y="204" class="t r" text-anchor="middle">seller pays</text>
+    <text x="440" y="204" class="t r" text-anchor="middle">commission?</text>
+    <text x="620" y="204" class="t g" text-anchor="middle">you pay</text>
+    <text x="0" y="290" class="t k">An agent is aligned with whoever pays for it.</text>
+  </g>
+  <g data-show="6">
+    <rect x="0" y="340" width="700" height="210" rx="12" class="pill soft"/>
+    <text x="24" y="380" class="t k">Travel, 2008 to 2010</text>
+    <text x="24" y="416" class="t m">airlines go to zero commission</text>
+    <text x="24" y="446" class="t m">agents protest and win a DGCA ruling</text>
+    <text x="24" y="476" class="t m">agents lose anyway</text>
+    <text x="24" y="520" class="t g">paid by the customer, or gone</text>
+  </g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>Say people do start delegating. Whose agent do they delegate to? I think there are four candidates, and they line up by who pays them. The manufacturer’s agent knows its own product better than anyone and will only ever sell you its own product. A platform intermediary’s agent is software at scale, but it is usually still paid by the manufacturer through commissions or placement fees, and that decides how it ranks things. A human intermediary amplified by AI keeps the relational part, the reassurance and the phone call; I don’t think this candidate gets enough attention, but if they are still paid on commission the alignment problem comes along with them. And a new customer-aligned agent, paid by the customer or built so that its only job is the customer’s interest, which in most categories doesn’t fully exist yet.</p>
+      <p>The line I keep coming back to from The Last Commission is that an agent is aligned with whoever pays for it. An intermediary earning commissions will have a hard time being trusted to decide for you, however good its model gets.</p>
+      <p>The same sequence is about to run in financial services, where there are more intermediaries than travel ever had, and where the direct and regular plans of the same mutual fund scheme, same portfolio and same fund manager, can differ by over a percentage point a year in cost.</p>
+      <p>This is also why my first essay skipped the important part. It said AI enters on the unsophisticated side and margins compress. It matters enormously which agent enters. If the agent that reaches the farmer or the first-time insurance buyer is paid by the other side, the margin moves to whoever runs the agent and stays about the same size. Concavity tells you who gains most from cheaper analysis, and says nothing at all about who keeps the money.</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>Ask of every AI product whose agent it is, and who pays it.</div>
+      <div class="nm"><b>To verify</b>The 2008 zero-commission move and the 2010 DGCA ruling are from my Last Commission essay. The mutual fund cost gap varies by scheme.</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="stmt p3" id="s10" data-s="10"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">10</span><h3>If the customer’s own agent wins, is it one agent for everything, or a specialist?</h3><span class="sub">My lean, and the evidence against it.</span></div>
+      <div class="beat" data-b="1"><div class="in"><h4>Three possible widths.</h4><p>One product, like your mutual funds. One domain, your whole financial life. Or everything, every buying decision, which in practice means a general assistant.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>My lean: assistants own discovery, specialists own the decision.</h4><p>The general assistant answers the first question and hands off at the first moment the task needs consented access to your data, the ability to move money, or someone accountable if it goes wrong.</p></div></div>
+      <div class="beat" data-b="3"><div class="in"><h4>India may make that handoff stick.</h4><p>Account Aggregator was built for scoped, revocable, purpose-specific consent, which is almost exactly the authority you’d give an agent. Licensing rules keep someone accountable in the sale of insurance.</p></div></div>
+      <div class="beat" data-b="4"><div class="in"><h4>The evidence against me is not small.</h4><p>An assistant acts rather than sending you elsewhere. When Google cared about travel it built Google Flights, and metasearch got squeezed. And the best real example I have of an agent switching someone’s insurance was a general assistant: Meta’s, for a US driver, saving $3,500 a year.</p></div></div>
+      <div class="beat" data-b="5"><div class="in"><h4>So I hold it more firmly for India, and for consequential decisions.</h4><p>General assistants for discovery and simple purchases. Customer-aligned specialists, some of them humans with AI behind them, for the decisions people only gradually let go of.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="1"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">If it wins, how wide?</text>
+  <g data-show="1">
+    <rect x="455" y="190" width="245" height="80" rx="10" class="pill"/>
+    <text x="475" y="224" class="t k">One product</text><text x="475" y="252" class="t s">your mutual funds</text>
+    <rect x="250" y="290" width="450" height="80" rx="10" class="pill"/>
+    <text x="270" y="324" class="t k">One domain</text><text x="270" y="352" class="t s">your whole financial life</text>
+    <rect x="0" y="390" width="700" height="80" rx="10" class="pill g"/>
+    <text x="20" y="424" class="t k w">Everything</text><text x="20" y="452" class="t s" style="fill:#fff;opacity:.85">a general assistant</text>
+  </g>
+</svg></div>
+<div class="scene" data-from="2" data-to="5"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">Where the handoff happens</text>
+  <g data-show="2">
+    <rect x="0" y="70" width="290" height="150" rx="12" class="cell"/>
+    <text x="24" y="110" class="t k">General assistant</text>
+    <text x="24" y="138" class="t s">the new search engine</text>
+    <text x="24" y="190" class="t m">discovery</text>
+    <path d="M300 145 L392 145" class="arr g"/>
+    <rect x="410" y="70" width="290" height="150" rx="12" class="cell hi"/>
+    <text x="434" y="110" class="t k w">Specialist</text>
+    <text x="434" y="138" class="t s" style="fill:#fff;opacity:.85">accountable, consented</text>
+    <text x="434" y="190" class="t w">the decision</text>
+    <text x="0" y="262" class="t s">handoff at: consented data · moving money · accountability</text>
+  </g>
+  <g data-show="3">
+    <text x="0" y="312" class="t g">India: Account Aggregator consent, licensing</text>
+  </g>
+  <g data-show="4">
+    <rect x="0" y="350" width="700" height="130" rx="12" class="pill soft"/>
+    <text x="24" y="388" class="t r">Against my lean</text>
+    <text x="24" y="420" class="t s">Google Flights squeezed metasearch</text>
+    <text x="24" y="448" class="t s">a general assistant switched a US auto policy</text>
+  </g>
+  <g data-show="5">
+    <text x="0" y="530" class="t k">Firmer for India, and for consequential decisions.</text>
+  </g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>Suppose the customer-aligned agent wins. The next question is how wide it is: one product, one domain, or one agent for everything, which in practice means ChatGPT, Claude, Gemini or Meta’s assistant.</p>
+      <p>My lean, and it is a lean, is that general assistants become the new search engine, the place where discovery happens, and that for consequential financial decisions people end up using something domain-specific. The assistant hands off at the first moment the task needs something it can’t easily provide: consented access to financial data, the ability to move money, or a party accountable if it goes wrong. On that view the useful thing to understand about a specialist is what sits on its side of the handoff: context about the customer, distribution the customer already trusts, regulatory permission, and access to the rails, which in India means Account Aggregator, KYC, payments and claims.</p>
+      <p>The evidence against my lean is real. A search engine sent you somewhere else; an assistant answers and increasingly acts, so it doesn’t need to. When Google decided it cared about travel it built Google Flights, and the metasearch companies that had lived on its traffic got squeezed. And in September a US user posted that he had uploaded his auto policy to Meta’s assistant and asked for the same cover cheaper; it found a policy saving him $3,500 a year, bought it and cancelled the old one in about five minutes. One anecdote, in the US, but it was a horizontal assistant that did the deciding.</p>
+      <p>So I hold the vertical view more firmly for India than for the US, and more firmly for protection and borrowing than for a simple renewal. I would not be surprised to be wrong about the edges of it.</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>Look at what sits on the specialist’s side of the handoff. Discount any edge the next model release can erase.</div>
+      <div class="nm"><b>Open</b>Which width wins, and in which categories. This is the part I most want argued with.</div>
+    </aside>
+  </div></details>
+</div></section>
+<section class="stmt p3" id="s11" data-s="11"><div class="wrap">
+  <div class="talk">
+    <div class="beats">
+      <div class="head"><span class="n">11</span><h3>Where this doesn’t work.</h3></div>
+      <div class="beat" data-b="1"><div class="in"><h4>The agent can read the contract, not the counterparty.</h4><p>It can read a policy perfectly and still not know how the insurer behaves when you claim. In India, where enforcing a contract can take years, that is the thing people most need to know. My guess is that brand in insurance migrates to claims behaviour.</p></div></div>
+      <div class="beat" data-b="2"><div class="in"><h4>Knowing better doesn’t always mean you can act.</h4><p>The farmer who should hold his crop can’t wait if a loan is due this month. The owner who knows she is overpaying can’t switch if her bank holds cross-collateral.</p></div></div>
+      <div class="beat" data-b="3"><div class="in"><h4>Regulation delays more than it blocks. Some value was never analytical.</h4><p>Licences slow things and change who can build. A distributor who talks a client out of panic-selling, a banker’s phone book, a luxury brand’s signal, a notary’s mandate: none of these are an analytical gap.</p></div></div>
+      <div class="beat" data-b="4"><div class="in"><h4>Medicine is the edge, and efficient markets concentrate.</h4><p>Much of the credence in medicine is in the examination, so AI helps patients take part in the decision and leaves the doctor in place. And closing gaps produces new peaks: the farmer with better land and a good cooperative gains most.</p></div></div>
+    </div>
+    <div class="viz"><div class="panel">
+<div class="scene" data-from="1" data-to="4"><svg viewBox="0 0 700 600">
+  <text x="0" y="22" class="t k">The limits I take seriously</text>
+  <g data-show="1"><circle cx="14" cy="86" r="8" class="dot r"/><text x="36" y="92" class="t">can’t read how the counterparty behaves</text></g>
+  <g data-show="2"><circle cx="14" cy="156" r="8" class="dot r"/><text x="36" y="162" class="t">knowing better, still unable to act</text></g>
+  <g data-show="3"><circle cx="14" cy="226" r="8" class="dot r"/><text x="36" y="232" class="t">regulation delays, it rarely blocks</text>
+    <circle cx="14" cy="296" r="8" class="dot r"/><text x="36" y="302" class="t">value that was never analytical</text></g>
+  <g data-show="4"><circle cx="14" cy="366" r="8" class="dot r"/><text x="36" y="372" class="t">expertise that isn’t written down</text>
+    <circle cx="14" cy="436" r="8" class="dot r"/><text x="36" y="442" class="t">efficient markets concentrate</text>
+    <text x="0" y="530" class="t s">the end state has new peaks in it</text></g>
+</svg></div>
+    </div></div>
+  </div>
+  <details class="arg"><summary>Read the argument <span class="pl">+</span></summary><div class="body">
+    <div>
+      <p>The biggest hole in “AI commoditises products by making them verifiable” is contract enforcement. An agent can read a policy perfectly and still not know how the insurer behaves when you claim. In India, where getting a court to enforce a contract can take years, how a company honours its promises is the thing people most need to know and the hardest to verify. My guess is that brand in insurance migrates there. Where enforcement is weak, verification before you sign is the next best thing to recourse afterwards, which is useful but is not the same thing.</p>
+      <p>People who know better still can’t always act. In both cases the analysis is right and the decision doesn’t change. Regulation tends to slow things down and change who is allowed to build, rather than stop them. And some intermediary value isn’t analytical at all: the behavioural value of a distributor in a crash, a banker who knows the buyers, a luxury brand’s social signal, a notary who exists because the law says so.</p>
+      <p>Medicine is the clearest case of earned expertise. A patient can read the same literature as the oncologist, and AI can help them understand the trade-offs well enough to take part in the decision. But a lot of the credence in medicine is in the examination and the judgement, and I don’t expect AI to replace the relationship.</p>
+      <p>Finally, a more efficient market is not a flatter one. When the web removed search costs it produced a handful of large winners. Closing intelligence gaps will do something similar. The old world wasn’t fair either, it was just opaque, and the farmer getting a bad price was paying for that opacity. But the end state will have new peaks in it.</p>
+    </div>
+    <aside class="side">
+      <div class="sw"><b>So what</b>Before backing the mechanism anywhere, check which of these limits applies there.</div>
+    </aside>
+  </div></details>
+</div></section>
+
+<section class="article" id="closing">
+  <h2>What I’d look for</h2>
+  <p class="first">When I look at an AI product now, these are the questions I end up asking.</p>
+  <ol style="counter-reset:q;list-style:none;padding:0;margin:0 0 40px">
+    <li>Is there an intelligence gap here, and is someone’s margin built on it?</li>
+    <li>Is the deciding information written down, or does someone have to inspect, taste or examine?</li>
+    <li>Which side of the transaction does the product work for, and who pays it?</li>
+    <li>Does closing the gap change the structure of the market, or only somebody’s margin? In thin-margin businesses like freight forwarding the saving gets passed on and share moves. In fat-margin businesses like law, firms keep it.</li>
+    <li>Does it earn delegation, or only verification? Can it move its customer up from supervised to unsupervised?</li>
+    <li>Would a better model release make it unnecessary?</li>
+  </ol>
+  <h2>Where I’ve landed</h2>
+  <p>The web made it possible for almost anyone to get at the facts. AI is making it possible for almost anyone to use them, and the people who gain most are the ones who were furthest behind: the farmer, the small manufacturer, the first-time insurance buyer, the sectors that never took to software. I am fairly confident about that part.</p>
+  <p>The part I am less sure about is who ends up holding the gains. If customers hand their decisions to an agent paid by the seller, the old margin survives with a new owner. If they hand them to an agent that works for them, a lot of today’s intermediation in finance goes the way of the travel agent’s commission. And if that agent is a single general assistant rather than a set of specialists, the money lands somewhere else again.</p>
+  <p>My guess is that it differs by tier: general assistants for discovery and simple unsupervised purchases, and customer-aligned specialists, some of them humans with AI behind them, for the consequential decisions people will only gradually let go of. That guess is the thing I’d most like to be argued with about.</p>
+</section>
+
+<section class="close" id="handoff"><div class="wrap">
+  <div class="card a"><h2>Fairly sure</h2><p>AI goes after intelligence asymmetry, the gains are largest where people were furthest behind, and credence goods whose credence is written down go first.</p></div>
+  <div class="card b"><h2>Not sure, argue with me</h2><p>Whose agent the customer ends up trusting, and whether it is one general assistant or a set of specialists.</p></div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><b>Sources</b> Carlota Perez, Technological Revolutions and Financial Capital (2002); Phillip Nelson, Information and Consumer Behavior (1970); Michael Darby and Edi Karni, Free Competition and the Optimal Amount of Fraud (1973); Brynjolfsson, Li and Raymond, Generative AI at Work (2023); Harvard Business Review on Walmart and Pactum (2022); a US user’s post about Meta’s assistant, September 2026. My own essay <a href="https://josephseb.substack.com/p/the-last-commission">The Last Commission</a> covers the airline story and the commission argument in more detail. The first version of this essay is at <a href="/intelligence/">mallucinations.fun/intelligence</a>; this one is also available as a <a href="/ai-thesis/essay/">straight read</a>.<br><br>Joseph Sebastian · December 2026</div></footer>
+<script>
+(function(){
+  var ro = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = 11;
+  var nav = document.getElementById('nav');
+  for(var i=1;i<=N;i++){ var a=document.createElement('a'); a.href='#s'+i; a.textContent=i; a.setAttribute('aria-label','Point '+i+' of '+N); nav.appendChild(a); }
+  var prog = document.getElementById('prog');
+  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%'; }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var hud = document.getElementById('hud');
+  var stmts = Array.prototype.slice.call(document.querySelectorAll('.stmt'));
+  function setBeat(stmt, b){
+    b = Number(b);
+    stmt.querySelectorAll('.beat').forEach(function(x){ x.classList.toggle('on', Number(x.dataset.b)===b); });
+    stmt.querySelectorAll('.viz .scene').forEach(function(sc){ var f=Number(sc.dataset.from), t=Number(sc.dataset.to); sc.classList.toggle('on', b>=f && b<=t); });
+    stmt.querySelectorAll('.viz [data-show]').forEach(function(x){ x.classList.toggle('on', Number(x.dataset.show)<=b); });
+    stmt.querySelectorAll('.viz [data-hide]').forEach(function(x){ x.classList.toggle('off', Number(x.dataset.hide)<=b); });
+    if(b>0){ hud.textContent = 'Point '+stmt.dataset.s+' of '+N+'  ·  click '+b+' of '+stmt.querySelectorAll('.beat').length; hud.classList.add('show'); }
+  }
+  var targets = [];
+  var cur = -1, scrolling = false, scrollT = null;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ setBeat(e.target.closest('.stmt'), e.target.dataset.b); var k=targets.indexOf(e.target); if(k>=0 && !scrolling) cur=k; } });
+  }, {rootMargin:'-42% 0px -42% 0px', threshold:0});
+  stmts.forEach(function(s){ s.querySelectorAll('.beat').forEach(function(b){ io.observe(b); }); setBeat(s, 0); });
+  /* on a phone every visual shows its final state, since the beats stack */
+  if(window.matchMedia('(max-width:920px)').matches){ stmts.forEach(function(s){ setBeat(s, s.querySelectorAll('.beat').length); }); }
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ var n=e.target.dataset.s; nav.querySelectorAll('a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#s'+n); }); } });
+  }, {rootMargin:'-30% 0px -60% 0px', threshold:0});
+  stmts.forEach(function(s){ io2.observe(s); });
+
+  stmts.forEach(function(s){
+    if(s.previousElementSibling && s.previousElementSibling.classList.contains('divider')) targets.push(s.previousElementSibling);
+    s.querySelectorAll('.beat').forEach(function(b){ targets.push(b); });
+  });
+  targets.push(document.getElementById('closing'), document.getElementById('handoff'));
+  function go(i){
+    i = Math.max(0, Math.min(targets.length-1, i)); cur = i;
+    var t = targets[i];
+    if(t.classList.contains('beat')) setBeat(t.closest('.stmt'), t.dataset.b);
+    t.scrollIntoView({behavior: ro?'auto':'smooth', block:'center'});
+  }
+  function nearest(){
+    var y = window.scrollY + window.innerHeight*0.5, best=0, bd=1e9;
+    targets.forEach(function(t,i){ var r=t.getBoundingClientRect(); var m=r.top+window.scrollY+Math.min(r.height, window.innerHeight*0.6)/2; var d=Math.abs(m-y); if(d<bd){bd=d;best=i;} });
+    return best;
+  }
+  document.addEventListener('keydown', function(ev){
+    if(ev.target.tagName==='TEXTAREA' || ev.target.tagName==='INPUT' || ev.target.tagName==='SUMMARY') { if(ev.key!=='ArrowRight' && ev.key!=='ArrowLeft') return; }
+    var fwd = ['ArrowDown','ArrowRight','PageDown',' '].indexOf(ev.key)>=0;
+    var back = ['ArrowUp','ArrowLeft','PageUp'].indexOf(ev.key)>=0;
+    if(!fwd && !back) return;
+    ev.preventDefault();
+    if(scrolling) return;
+    var n = (cur>=0) ? cur : nearest();
+    go(fwd ? n+1 : n-1);
+  });
+  window.addEventListener('scroll', function(){ scrolling=true; clearTimeout(scrollT); scrollT=setTimeout(function(){ scrolling=false; }, 180); }, {passive:true});
+  document.body.tabIndex = -1;
+  function grab(){ try{ window.focus(); document.body.focus({preventScroll:true}); }catch(e){} }
+  grab(); document.addEventListener('pointerdown', grab);
+  var stepper = document.createElement('div'); stepper.className='stepper'; stepper.innerHTML='<button data-d="-1" aria-label="Previous">‹</button><button data-d="1" aria-label="Next">›</button>';
+  document.body.appendChild(stepper);
+  stepper.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(ev){ ev.stopPropagation(); var n=(cur>=0)?cur:nearest(); go(n+Number(b.dataset.d)); }); });
+})();
+</script>
 </body>
 </html>
