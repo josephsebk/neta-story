@@ -3,141 +3,256 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mallucinations</title>
-  <meta name="description" content="Products, data stories and essays by Joseph Sebastian, mostly about money and Kerala.">
-  <meta property="og:title" content="Mallucinations">
-  <meta property="og:description" content="Products, data stories and essays by Joseph Sebastian, mostly about money and Kerala.">
+  <title>Joseph Sebastian | Mallucinations</title>
+  <meta name="description" content="Coding projects, data stories and essays by Joseph Sebastian about India's economy, political data, fintech and Kerala.">
+  <meta property="og:title" content="Joseph Sebastian | Mallucinations">
+  <meta property="og:description" content="Coding projects, data stories and essays about India's economy, political data, fintech and Kerala.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mallucinations.fun/">
   <meta property="og:image" content="https://mallucinations.fun/assets/thumbs/montra.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Joseph Sebastian | Mallucinations">
+  <meta name="twitter:description" content="Coding projects, data stories and essays about India's economy, political data, fintech and Kerala.">
+  <meta name="twitter:image" content="https://mallucinations.fun/assets/thumbs/montra.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fbfaf7; --card: #ffffff; --ink: #161513; --soft: #6b665e; --line: #e7e3dc;
-      --green: #1f5c45;
-      --serif: "Instrument Serif", Georgia, serif;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ink: #111113; --mute: #6E6E73; --soft: #8A8A90; --line: #E6E6E9; --tile: #F1F2F4;
+      --green: #17332A; --mint: #E9F1EC; --mist: #ECEFF6; --link: #2340E8;
+      --pad: 64px; --gap: 24px; --section: 150px;
+      --ease: cubic-bezier(.2,.7,.2,1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; }
+    body { background: #fff; color: var(--ink); font-family: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; line-height: 1.45; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad) 48px; }
+    .m { color: var(--mute); }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
 
-    .top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; font-size: 14px; }
-    .top b { font-weight: 600; letter-spacing: -.01em; }
-    .top nav { display: flex; gap: 18px; color: var(--soft); }
-    .top nav a:hover { color: var(--ink); }
+    /* header */
+    .top { display: flex; justify-content: space-between; align-items: center; min-height: 80px; font-size: 15px; }
+    .top .name { font-weight: 500; padding: 8px 0; }
+    .top nav { display: flex; gap: 32px; }
+    .top nav a { padding: 8px 0; transition: color .2s; }
+    .top nav a:hover { color: var(--link); }
+    .short { display: none; }
 
-    .intro { padding: 56px 0 48px; }
-    .intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 8vw, 76px); line-height: 1; letter-spacing: -.01em; }
-    .intro h1 em { color: var(--green); }
-    .intro p { font-size: 18px; color: var(--soft); margin-top: 16px; max-width: 30em; }
+    /* intro */
+    .intro { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: var(--gap); padding: 140px 0 120px; }
+    .intro h1 { grid-column: 1 / span 9; font-size: 46px; line-height: 1.14; font-weight: 500; letter-spacing: -.025em; }
+    .intro h1 span { color: var(--soft); }
 
-    h2.label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 56px 0 16px; }
+    /* section heads */
+    .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 20px; font-size: 15px; }
+    .head h2 { font-size: 15px; font-weight: 500; }
+    .spaced { padding-top: var(--section); }
 
-    .feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: box-shadow .2s; }
-    .feature:hover { box-shadow: 0 12px 40px rgba(22,21,19,.08); }
-    .feature .txt { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
-    .feature h3 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; }
-    .feature p { color: var(--soft); margin: 10px 0 22px; font-size: 16px; }
-    .btn { align-self: flex-start; background: var(--green); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 18px; border-radius: 999px; }
-    .feature img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; min-height: 260px; }
+    /* tiles */
+    .tile { position: relative; background: var(--tile); border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .tile img { transition: transform .5s var(--ease); }
+    .tile .s { border-radius: 8px; box-shadow: 0 1px 2px rgba(17,17,19,.06), 0 18px 40px -12px rgba(17,17,19,.18); height: auto; }
+    .tile .c { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; }
+    a:hover .tile img { transform: scale(1.025); }
+    .wide { aspect-ratio: 16 / 8.5; }
+    .wide .s { width: 62%; }
+    .wide.intrack .s { width: 70%; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--gap); margin-top: 64px; }
+    .pair .tile { aspect-ratio: 4 / 3.2; }
+    .pair .s { width: 80%; }
+    .bg-green { background: var(--green); }
+    .bg-mint { background: var(--mint); }
+    .bg-mist { background: var(--mist); }
+    .gap-top { display: block; margin-top: 64px; }
 
-    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .card { display: block; }
-    .card .thumb { aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; background: #eee; border: 1px solid var(--line); }
-    .card img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s; display: block; }
-    .card:hover img { transform: scale(1.04); }
-    .card h3 { font-size: 15px; font-weight: 600; margin-top: 10px; line-height: 1.3; }
-    .card span { display: block; font-size: 13px; line-height: 1.4; color: var(--soft); margin-top: 2px; }
+    .cap { display: flex; gap: 10px; margin-top: 16px; font-size: 15px; line-height: 1.45; }
+    .cap .n { font-weight: 500; white-space: nowrap; }
+    .cap .d { color: var(--mute); }
+    .cap .st { color: var(--mute); margin-left: auto; padding-left: 24px; white-space: nowrap; }
 
-    .tool { display: flex; gap: 20px; align-items: center; margin-top: 16px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
-    .tool img { width: 160px; aspect-ratio: 16/10; object-fit: cover; object-position: top left; border-radius: 10px; flex: none; }
-    .tool h3 { font-size: 17px; font-weight: 600; }
-    .tool span { font-size: 14px; color: var(--soft); }
+    .stories { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--gap); }
+    .stories .tile { aspect-ratio: 4 / 5; }
+    .stories .t { margin-top: 16px; font-size: 15px; line-height: 1.45; }
+    .stories .t b { display: block; font-weight: 500; }
 
-    .posts { list-style: none; border-top: 1px solid var(--line); }
-    .posts a { display: flex; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .posts img { width: 88px; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; flex: none; background: #eee; }
-    .posts h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; }
-    .posts span { font-size: 13px; color: var(--soft); }
-    .posts a:hover h3 { color: var(--green); }
+    /* writing */
+    .rail { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: var(--gap); }
+    .rail > .lede { grid-column: 1 / span 3; }
+    .rail > .lede h2 { font-size: 15px; font-weight: 500; }
+    .rail > .lede p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--mute); max-width: 220px; }
+    .rail > .body { grid-column: 4 / span 9; }
+    .w { display: grid; grid-template-columns: minmax(0,1fr) 120px; gap: var(--gap); padding: 20px 0; border-top: 1px solid var(--line); font-size: 20px; letter-spacing: -.01em; align-items: baseline; }
+    .w:last-child { border-bottom: 1px solid var(--line); }
+    .w .dt { text-align: right; font-size: 15px; color: var(--mute); letter-spacing: 0; }
+    .w:hover .ti { color: var(--link); }
+    .w .ti { transition: color .2s; }
 
-    footer { padding: 56px 0; color: var(--soft); font-size: 13px; }
+    /* newsletter */
+    .letter { margin-top: 120px; background: var(--tile); border-radius: 16px; padding: 56px; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: var(--gap); align-items: end; }
+    .letter .txt { grid-column: 1 / span 7; }
+    .letter .kick { font-size: 15px; color: var(--mute); }
+    .letter h2 { font-size: 46px; line-height: 1.08; font-weight: 500; letter-spacing: -.03em; margin-top: 12px; }
+    .letter p { margin-top: 18px; font-size: 18px; line-height: 1.55; color: #3A3A3F; max-width: 560px; }
+    .letter .btns { grid-column: 9 / span 4; display: flex; gap: 12px; justify-content: flex-end; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border-radius: 999px; font-size: 15px; font-weight: 500; transition: background .2s, border-color .2s; }
+    .btn.dark { background: var(--ink); color: #fff; }
+    .btn.dark:hover { background: var(--link); }
+    .btn.line { border: 1px solid #C9C9CE; }
+    .btn.line:hover { border-color: var(--ink); }
 
-    @media (max-width: 760px) {
-      .feature { grid-template-columns: 1fr; }
-      .feature img { min-height: 0; aspect-ratio: 16/10; order: -1; }
-      .feature .txt { padding: 24px; }
-      .row { grid-template-columns: repeat(2, 1fr); }
+    /* contact */
+    .so { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line); font-size: 36px; font-weight: 500; letter-spacing: -.025em; transition: padding .3s var(--ease); }
+    .so:last-child { border-bottom: 1px solid var(--line); }
+    .so .h { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--mute); }
+    .so:hover { padding-left: 12px; }
+    .so:hover .p { color: var(--link); }
+
+    footer { display: flex; justify-content: space-between; margin-top: 140px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+
+    @media (max-width: 1100px) {
+      :root { --pad: 40px; }
+      .intro h1 { grid-column: 1 / -1; font-size: 40px; }
+      .wide .s { width: 74%; }
+      .letter .txt, .letter .btns { grid-column: 1 / -1; }
+      .letter .btns { justify-content: flex-start; }
     }
-    @media (max-width: 560px) {
-      .wrap { padding: 0 16px; }
-      .top nav { gap: 12px; }
-      .intro { padding: 32px 0 24px; }
-      .tool img { width: 112px; }
-      .posts img { width: 72px; }
-      .posts h3 { font-size: 19px; }
+
+    @media (max-width: 720px) {
+      :root { --pad: 20px; --gap: 12px; --section: 96px; }
+      .top { min-height: 60px; }
+      .top nav { gap: 18px; }
+      .top nav .sub { display: none; }
+      .long { display: none; } .short { display: inline; }
+      .intro { padding: 64px 0 80px; }
+      .intro h1 { font-size: 31px; line-height: 1.15; }
+      .head { font-size: 14px; padding-bottom: 14px; }
+      .head h2 { font-size: 14px; }
+      .wide, .pair .tile { aspect-ratio: 4 / 3.3; }
+      .wide .s, .wide.intrack .s, .pair .s { width: 86%; }
+      .tile .s { border-radius: 5px; }
+      .pair { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
+      .gap-top { margin-top: 40px; }
+      .cap { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 12px; }
+      .cap .d { grid-column: 1 / -1; grid-row: 2; }
+      .cap .st { padding-left: 0; }
+      .stories { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px 12px; }
+      .stories .t { font-size: 14px; margin-top: 12px; }
+      .rail > .lede, .rail > .body { grid-column: 1 / -1; }
+      .rail > .lede p { display: none; }
+      .w { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; font-size: 18px; line-height: 1.3; }
+      .w .dt { text-align: left; font-size: 14px; }
+      .letter { margin-top: 56px; padding: 24px; border-radius: 14px; }
+      .letter h2 { font-size: 26px; line-height: 1.12; margin-top: 8px; }
+      .letter p { font-size: 15px; margin-top: 12px; }
+      .letter .btns { flex-direction: column; gap: 8px; margin-top: 8px; }
+      .btn { width: 100%; }
+      .so { font-size: 24px; letter-spacing: -.02em; padding: 16px 0; }
+      .so .h { font-size: 14px; }
+      .so:hover { padding-left: 0; }
+      footer { margin-top: 72px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .tile img, .so { transition: none; }
+      a:hover .tile img { transform: none; }
     }
   </style>
+  <script data-goatcounter="https://josephseb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <b>mallucinations</b>
-      <nav>
-        <a href="https://josephseb.substack.com/" target="_blank" rel="noopener">Substack</a>
-        <a href="https://www.instagram.com/mallucinations/" target="_blank" rel="noopener">Instagram</a>
-      </nav>
-    </div>
+<div class="wrap">
 
+  <header class="top">
+    <a class="name" href="/">Joseph Sebastian</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a class="sub" href="#substack">Substack</a>
+      <a href="#contact"><span class="long">Get in touch</span><span class="short">Contact</span></a>
+    </nav>
+  </header>
+
+  <main>
     <section class="intro">
-      <h1>Joseph Sebastian</h1>
-      <p>Coding projects, products, data stories and essays, mostly about India's economy, political data, fintech and Kerala.</p>
+      <h1>This is a home for my coding projects and data stories about India's economy, political data, fintech and Kerala.&nbsp;<span>I also write essays on why Indian institutions work the way they do. VC based in Bangalore.</span></h1>
     </section>
 
-    <h2 class="label">Building</h2>
-    <a class="feature" href="https://montra.co.in/" target="_blank" rel="noopener">
-      <div class="txt">
-        <h3>Montra</h3>
-        <p>Your HDFC Infinia statements, analysed. Spend and rewards report in seconds. Free, no account.</p>
-        <span class="btn">Try Montra →</span>
+    <section id="projects" aria-labelledby="projects-h">
+      <div class="head"><h2 id="projects-h">Projects</h2><span class="m">2025 to now</span></div>
+
+      <a href="https://montra.co.in/">
+        <div class="tile wide bg-green"><img class="s" src="assets/thumbs/montra.jpg" width="720" height="450" alt="Montra's opening screen: drop in your HDFC Infinia statements and get a spend report"></div>
+        <div class="cap"><span class="n">Montra</span><span class="d">Reads your bank statements and shows where the money went.</span><span class="st">Live, free to use</span></div>
+      </a>
+
+      <div class="pair">
+        <a href="https://josephsebk.github.io/CardamomPulse/">
+          <div class="tile bg-mint"><img class="s" src="assets/thumbs/cardamom.jpg" width="720" height="450" loading="lazy" alt="CardamomPulse market overview dashboard"></div>
+          <div class="cap"><span class="n">CardamomPulse</span><span class="d">The cardamom market, read daily.</span><span class="st">Live</span></div>
+        </a>
+        <a href="/equilibrium/">
+          <div class="tile bg-mist"><img class="s" src="assets/thumbs/equilibrium.jpg" width="800" height="500" loading="lazy" alt="Equilibrium's invitation page: a private space to say it better"></div>
+          <div class="cap"><span class="n">Equilibrium</span><span class="d">Helps two people say hard things better.</span><span class="st">Invite only</span></div>
+        </a>
       </div>
-      <img src="assets/thumbs/montra.jpg" alt="Montra dashboard">
-    </a>
-    <a class="tool" href="https://josephsebk.github.io/CardamomPulse/" target="_blank" rel="noopener">
-      <img src="assets/thumbs/cardamom.jpg" alt="CardamomPulse dashboard">
-      <div><h3>CardamomPulse</h3><span>Live cardamom prices and forecasts for Kerala growers</span></div>
-    </a>
-    <a class="tool" href="/equilibrium/">
-      <img src="assets/thumbs/equilibrium.jpg" alt="Equilibrium beta page">
-      <div><h3>Equilibrium</h3><span>A private AI guide for two people to say hard things better, inside your own Claude account. Invite-only beta</span></div>
-    </a>
 
-    <h2 class="label">Data stories</h2>
-    <div class="row">
-      <a class="card" href="/kendex/"><div class="thumb"><img src="assets/thumbs/kendex.jpg" alt="" style="object-position:left top"></div><h3>Kerala Performance Index</h3><span>28 Kerala-linked listed companies vs the Nifty since 2016</span></a>
-      <a class="card" href="/gff/"><div class="thumb"><img src="assets/thumbs/gff_cover.jpg" alt=""></div><h3>Overheard at GFF</h3><span>4.7 million words of Global Fintech Fest talks, decoded</span></a>
-      <a class="card" href="https://transcendent-raindrop-564aee.netlify.app/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/thumbs/kerala76.jpg" alt="" style="object-position:center"></div><h3>The Battle for 76 Seats</h3><span>Where Kerala's 2026 election was actually fought</span></a>
-      <a class="card" href="/lok-sabha/"><div class="thumb"><img src="assets/thumbs/loksabha_cover.jpg" alt=""></div><h3>Invest Like the Best</h3><span>How Lok Sabha MPs' declared portfolios did against the Nifty</span></a>
-    </div>
+      <a class="gap-top" href="https://montra.co.in/store/intrack">
+        <div class="tile wide intrack bg-green"><img class="s" src="assets/thumbs/intrack.jpg" width="1440" height="693" loading="lazy" alt="Intrack's Today view: the portfolio's value against what the indices would have made of the same money"></div>
+        <div class="cap"><span class="n">Intrack</span><span class="d">Your investments, held up against the index.</span><span class="st">Comes with Montra Pro</span></div>
+      </a>
+    </section>
 
-    <h2 class="label">Writing</h2>
-    <ul class="posts">
-      <li><a href="/ai-thesis/"><img src="ai-thesis/og-image.png" alt=""><div><h3>From Information Asymmetry to Intelligence Asymmetry, revised</h3><span>Dec 2026 · Second version, on whose agent we will trust to decide for us</span></div></a></li>
-      <li><a href="https://josephseb.substack.com/p/a-new-bargain-between-labour-and" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!MU3I!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5c591005-e6ea-4a6e-966b-6bdd96a41ee9_480x306.jpeg" alt=""><div><h3>A New Bargain Between Labour and Capital</h3><span>Oct 2026</span></div></a></li>
-      <li><a href="https://josephseb.substack.com/p/the-last-commission" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/youtube/w_728,c_limit/GzeAQlSxVvc" alt=""><div><h3>The Last Commission</h3><span>Sep 2026</span></div></a></li>
-      <li><a href="https://josephseb.substack.com/p/trust-understanding-the-fundamental" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!hJoW!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3e8c6048-8f98-4d00-8036-575eb1b59e99_1020x691.png" alt=""><div><h3>Trust: The Fault Line of the Indian Economy</h3><span>Jul 2026</span></div></a></li>
-      <li><a href="https://josephseb.substack.com/p/the-kerala-models-second-act" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!yUfV!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F84356bc8-8e80-4360-8e8c-702f3ba3198c_4800x2975.webp" alt=""><div><h3>The Kerala Model's Second Act</h3><span>Mar 2026</span></div></a></li>
-      <li><a href="/intelligence/"><img src="intelligence/og-image.png" alt=""><div><h3>From Information Asymmetry to Intelligence Asymmetry</h3><span>Feb 2026 · First version, interactive essay</span></div></a></li>
-    </ul>
+    <section class="spaced" aria-labelledby="stories-h">
+      <div class="head"><h2 id="stories-h">Data stories</h2><span class="m">Built from public records</span></div>
+      <div class="stories">
+        <a href="/kendex/"><div class="tile"><img class="c" src="assets/thumbs/kendex.jpg" width="720" height="450" loading="lazy" alt="Kerala Performance Index cover"></div><div class="t"><b>Kerala Performance Index</b><span class="m">How the state scores on what a government should deliver.</span></div></a>
+        <a href="/gff/"><div class="tile"><img class="c" src="assets/thumbs/gff_cover.jpg" width="720" height="900" loading="lazy" alt="Overheard at GFF cover"></div><div class="t"><b>Overheard at GFF</b><span class="m">Every session of Global Fintech Fest, transcribed.</span></div></a>
+        <a href="https://transcendent-raindrop-564aee.netlify.app/"><div class="tile"><img class="c" src="assets/thumbs/kerala76.jpg" width="600" height="483" loading="lazy" alt="Map of Kerala's assembly seats for The Battle for 76 Seats"></div><div class="t"><b>The Battle for 76 Seats</b><span class="m">The contests that decide who governs Kerala.</span></div></a>
+        <a href="/lok-sabha/"><div class="tile"><img class="c" src="assets/thumbs/loksabha_cover.jpg" width="720" height="900" loading="lazy" alt="Invest Like the Best cover"></div><div class="t"><b>Invest Like the Best</b><span class="m">Lok Sabha MPs' portfolios against the market.</span></div></a>
+      </div>
+    </section>
 
-    <footer>mallucinations.fun · @mallucinations</footer>
-  </div>
+    <section id="writing" class="rail spaced" aria-labelledby="writing-h">
+      <div class="lede"><h2 id="writing-h">Writing</h2><p>Recent essays, most of them first published on Substack.</p></div>
+      <div class="body">
+        <a class="w" href="/intelligence/"><span class="ti">Intelligence Asymmetry</span><span class="dt">Dec 2026</span></a>
+        <a class="w" href="https://josephseb.substack.com/p/a-new-bargain-between-labour-and"><span class="ti">A New Bargain Between Labour and Capital</span><span class="dt">Oct 2026</span></a>
+        <a class="w" href="https://josephseb.substack.com/p/the-last-commission"><span class="ti">The Last Commission</span><span class="dt">Sep 2026</span></a>
+        <a class="w" href="https://josephseb.substack.com/p/trust-understanding-the-fundamental"><span class="ti">Trust: The Fault Line of the Indian Economy</span><span class="dt">Jul 2026</span></a>
+        <a class="w" href="https://josephseb.substack.com/p/the-kerala-models-second-act"><span class="ti">The Kerala Model's Second Act</span><span class="dt">Mar 2026</span></a>
+        <a class="w" href="/intelligence/"><span class="ti">From Information Asymmetry to Intelligence Asymmetry</span><span class="dt">Feb 2026</span></a>
+      </div>
+    </section>
 
-  <script data-goatcounter="https://josephseb.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+    <section id="substack" class="letter" aria-labelledby="substack-h">
+      <div class="txt">
+        <div class="kick">The newsletter</div>
+        <h2 id="substack-h">First Principle, Second Order</h2>
+        <p>Essays on institutional economics and India's digital public infrastructure: how trust and contract enforcement shape who gets access to finance.</p>
+      </div>
+      <div class="btns">
+        <a class="btn dark" href="https://josephseb.substack.com/subscribe">Subscribe</a>
+        <a class="btn line" href="https://josephseb.substack.com/">Read on Substack</a>
+      </div>
+    </section>
+
+    <section id="contact" class="rail spaced" aria-labelledby="contact-h">
+      <div class="lede"><h2 id="contact-h">Get in touch</h2><p>Find me on any of these. DMs are open.</p></div>
+      <div class="body">
+        <a class="so" href="https://josephseb.substack.com/"><span class="p">Substack</span><span class="h">josephseb.substack.com</span></a>
+        <a class="so" href="https://www.linkedin.com/in/josephseb"><span class="p">LinkedIn</span><span class="h">Joseph Sebastian</span></a>
+        <a class="so" href="https://www.instagram.com/mallucinations/"><span class="p">Instagram</span><span class="h">@mallucinations</span></a>
+        <a class="so" href="https://medium.com/@josephsebk"><span class="p">Medium</span><span class="h">@josephsebk</span></a>
+        <a class="so" href="https://github.com/josephsebk"><span class="p">GitHub</span><span class="h">josephsebk</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>mallucinations.fun</span><span>Updated December 2026</span></footer>
+</div>
 </body>
 </html>
