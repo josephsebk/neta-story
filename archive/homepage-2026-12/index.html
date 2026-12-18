@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mallucinations</title>
+  <meta name="description" content="Products, data stories and essays by Joseph Sebastian, mostly about money and Kerala.">
+  <meta property="og:title" content="Mallucinations">
+  <meta property="og:description" content="Products, data stories and essays by Joseph Sebastian, mostly about money and Kerala.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mallucinations.fun/">
+  <meta property="og:image" content="https://mallucinations.fun/assets/thumbs/montra.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfaf7; --card: #ffffff; --ink: #161513; --soft: #6b665e; --line: #e7e3dc;
+      --green: #1f5c45;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; font-size: 14px; }
+    .top b { font-weight: 600; letter-spacing: -.01em; }
+    .top nav { display: flex; gap: 18px; color: var(--soft); }
+    .top nav a:hover { color: var(--ink); }
+
+    .intro { padding: 56px 0 48px; }
+    .intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 8vw, 76px); line-height: 1; letter-spacing: -.01em; }
+    .intro h1 em { color: var(--green); }
+    .intro p { font-size: 18px; color: var(--soft); margin-top: 16px; max-width: 30em; }
+
+    h2.label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 56px 0 16px; }
+
+    .feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: box-shadow .2s; }
+    .feature:hover { box-shadow: 0 12px 40px rgba(22,21,19,.08); }
+    .feature .txt { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+    .feature h3 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; }
+    .feature p { color: var(--soft); margin: 10px 0 22px; font-size: 16px; }
+    .btn { align-self: flex-start; background: var(--green); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 18px; border-radius: 999px; }
+    .feature img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; min-height: 260px; }
+
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { display: block; }
+    .card .thumb { aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; background: #eee; border: 1px solid var(--line); }
+    .card img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s; display: block; }
+    .card:hover img { transform: scale(1.04); }
+    .card h3 { font-size: 15px; font-weight: 600; margin-top: 10px; line-height: 1.3; }
+    .card span { display: block; font-size: 13px; line-height: 1.4; color: var(--soft); margin-top: 2px; }
+
+    .tool { display: flex; gap: 20px; align-items: center; margin-top: 16px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    .tool img { width: 160px; aspect-ratio: 16/10; object-fit: cover; object-position: top left; border-radius: 10px; flex: none; }
+    .tool h3 { font-size: 17px; font-weight: 600; }
+    .tool span { font-size: 14px; color: var(--soft); }
+
+    .posts { list-style: none; border-top: 1px solid var(--line); }
+    .posts a { display: flex; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .posts img { width: 88px; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; flex: none; background: #eee; }
+    .posts h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; }
+    .posts span { font-size: 13px; color: var(--soft); }
+    .posts a:hover h3 { color: var(--green); }
+
+    footer { padding: 56px 0; color: var(--soft); font-size: 13px; }
+
+    @media (max-width: 760px) {
+      .feature { grid-template-columns: 1fr; }
+      .feature img { min-height: 0; aspect-ratio: 16/10; order: -1; }
+      .feature .txt { padding: 24px; }
+      .row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .top nav { gap: 12px; }
+      .intro { padding: 32px 0 24px; }
+      .tool img { width: 112px; }
+      .posts img { width: 72px; }
+      .posts h3 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <b>mallucinations</b>
+      <nav>
+        <a href="https://josephseb.substack.com/" target="_blank" rel="noopener">Substack</a>
+        <a href="https://www.instagram.com/mallucinations/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+
+    <section class="intro">
+      <h1>Joseph Sebastian</h1>
+      <p>Coding projects, products, data stories and essays, mostly about India's economy, political data, fintech and Kerala.</p>
+    </section>
+
+    <h2 class="label">Building</h2>
+    <a class="feature" href="https://montra.co.in/" target="_blank" rel="noopener">
+      <div class="txt">
+        <h3>Montra</h3>
+        <p>Your HDFC Infinia statements, analysed. Spend and rewards report in seconds. Free, no account.</p>
+        <span class="btn">Try Montra →</span>
+      </div>
+      <img src="/assets/thumbs/montra.jpg" alt="Montra dashboard">
+    </a>
+    <a class="tool" href="https://josephsebk.github.io/CardamomPulse/" target="_blank" rel="noopener">
+      <img src="/assets/thumbs/cardamom.jpg" alt="CardamomPulse dashboard">
+      <div><h3>CardamomPulse</h3><span>Live cardamom prices and forecasts for Kerala growers</span></div>
+    </a>
+    <a class="tool" href="/equilibrium/">
+      <img src="/assets/thumbs/equilibrium.jpg" alt="Equilibrium beta page">
+      <div><h3>Equilibrium</h3><span>A private AI guide for two people to say hard things better, inside your own Claude account. Invite-only beta</span></div>
+    </a>
+
+    <h2 class="label">Data stories</h2>
+    <div class="row">
+      <a class="card" href="/kendex/"><div class="thumb"><img src="/assets/thumbs/kendex.jpg" alt="" style="object-position:left top"></div><h3>Kerala Performance Index</h3><span>28 Kerala-linked listed companies vs the Nifty since 2016</span></a>
+      <a class="card" href="/gff/"><div class="thumb"><img src="/assets/thumbs/gff_cover.jpg" alt=""></div><h3>Overheard at GFF</h3><span>4.7 million words of Global Fintech Fest talks, decoded</span></a>
+      <a class="card" href="https://transcendent-raindrop-564aee.netlify.app/" target="_blank" rel="noopener"><div class="thumb"><img src="/assets/thumbs/kerala76.jpg" alt="" style="object-position:center"></div><h3>The Battle for 76 Seats</h3><span>Where Kerala's 2026 election was actually fought</span></a>
+      <a class="card" href="/lok-sabha/"><div class="thumb"><img src="/assets/thumbs/loksabha_cover.jpg" alt=""></div><h3>Invest Like the Best</h3><span>How Lok Sabha MPs' declared portfolios did against the Nifty</span></a>
+    </div>
+
+    <h2 class="label">Writing</h2>
+    <ul class="posts">
+      <li><a href="/ai-thesis/"><img src="ai-thesis/og-image.png" alt=""><div><h3>From Information Asymmetry to Intelligence Asymmetry, revised</h3><span>Dec 2026 · Second version, on whose agent we will trust to decide for us</span></div></a></li>
+      <li><a href="https://josephseb.substack.com/p/a-new-bargain-between-labour-and" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!MU3I!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5c591005-e6ea-4a6e-966b-6bdd96a41ee9_480x306.jpeg" alt=""><div><h3>A New Bargain Between Labour and Capital</h3><span>Oct 2026</span></div></a></li>
+      <li><a href="https://josephseb.substack.com/p/the-last-commission" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/youtube/w_728,c_limit/GzeAQlSxVvc" alt=""><div><h3>The Last Commission</h3><span>Sep 2026</span></div></a></li>
+      <li><a href="https://josephseb.substack.com/p/trust-understanding-the-fundamental" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!hJoW!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3e8c6048-8f98-4d00-8036-575eb1b59e99_1020x691.png" alt=""><div><h3>Trust: The Fault Line of the Indian Economy</h3><span>Jul 2026</span></div></a></li>
+      <li><a href="https://josephseb.substack.com/p/the-kerala-models-second-act" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!yUfV!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F84356bc8-8e80-4360-8e8c-702f3ba3198c_4800x2975.webp" alt=""><div><h3>The Kerala Model's Second Act</h3><span>Mar 2026</span></div></a></li>
+      <li><a href="/intelligence/"><img src="intelligence/og-image.png" alt=""><div><h3>From Information Asymmetry to Intelligence Asymmetry</h3><span>Feb 2026 · First version, interactive essay</span></div></a></li>
+    </ul>
+
+    <footer>mallucinations.fun · @mallucinations</footer>
+  </div>
+
+  <script data-goatcounter="https://josephseb.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
